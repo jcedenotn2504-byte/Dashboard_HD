@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOR_HEL_08_INFORME_DE_EVALUACION_DE_EQUIPOS_VER_4_27_08_24</title>
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    margin: 0;
+    padding: 40px;
+    color: #1f2937;
+}
+
+.container {
+    max-width: 980px;
+    margin: auto;
+    background: #ffffff;
+    padding: 20px 25px 28px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.back-link,
+.action-btn {
+    display: inline-block;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 8px;
+    background: #102a1f;
+    color: #ffffff;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.header-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 3px;
+}
+
+.header-sub {
+    text-align: center;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.prefill-note {
+    display: none;
+    margin: 0 0 14px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: #ecfdf5;
+    color: #166534;
+    font-size: 12px;
+}
+
+.workflow-status {
+    margin: 0 0 14px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 12px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+}
+
+label {
+    font-weight: bold;
+    font-size: 12px;
+    margin-bottom: 4px;
+    display: block;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 7px 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 13px;
+    background: #ffffff;
+}
+
+textarea {
+    min-height: 60px;
+    resize: vertical;
+}
+
+.compact-textarea {
+    min-height: 42px;
+}
+
+.full {
+    grid-column: 1 / 3;
+}
+
+.section {
+    margin-top: 15px;
+}
+
+.hardware {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px 20px;
+    font-size: 13px;
+}
+
+.hardware label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 0;
+    font-weight: normal;
+}
+
+.hardware input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th,
+td {
+    border: 1px solid #ccc;
+    padding: 6px;
+}
+
+th {
+    background: #000;
+    color: #fff;
+    font-size: 12px;
+}
+
+.photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 15px;
+}
+
+.photo-card {
+    padding: 10px;
+    border: 1px solid #dbe6df;
+    border-radius: 8px;
+    background: #f8fbf9;
+    display: grid;
+    gap: 8px;
+}
+
+.photo-card img {
+    width: 100%;
+    min-height: 180px;
+    max-height: 240px;
+    object-fit: contain;
+    border: 1px solid #ccd8d1;
+    border-radius: 6px;
+    background: #ffffff;
+}
+
+.action-row {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.preview-overlay {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(15, 23, 42, 0.62);
+    z-index: 20;
+    overflow: auto;
+}
+
+.preview-overlay.open {
+    display: flex;
+}
+
+.preview-panel {
+    width: min(900px, 100%);
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.25);
+}
+
+.preview-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.preview-head h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.preview-content {
+    border: 1px solid #d1d5db;
+    width: 100%;
+    min-height: 78vh;
+    background: #ffffff;
+}
+
+.preview-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+@media print {
+    body {
+        background: #ffffff;
+        padding: 0;
+    }
+
+    .container {
+        box-shadow: none;
+        max-width: none;
+        border-radius: 0;
+    }
+
+    .topbar,
+    .action-row,
+    .preview-overlay {
+        display: none;
+    }
+}
+
+@media (max-width: 700px) {
+    body {
+        padding: 18px;
+    }
+
+    .grid,
+    .hardware,
+    .photos {
+        grid-template-columns: 1fr;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+
+    .topbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+}
+</style>
+
+<script>
+const API = window.API || (window.location.origin + "/api");
+const REPORT_TEMPLATE_URL = "formatos-informes/FOR_HEL_08_base.html";
+const FOR_HEL_07_URL = "formatos-informes/FOR_HEL_07_Informe_de_resultados-.xlsx";
+const PDF_FILE_NAME = "FOR_HEL_08_INFORME_DE_EVALUACION_DE_EQUIPOS_VER_4_27_08_24";
+const FORM_TYPE = "FOR_HEL_08";
+const FIELD_IDS = [
+    "fecha",
+    "hora-ingreso",
+    "nombre",
+    "marca",
+    "area",
+    "modelo",
+    "departamento",
+    "serie",
+    "tarea",
+    "ciudad",
+    "detalle",
+    "trabajo",
+    "partes",
+    "informacion",
+    "respaldo",
+    "borrado",
+    "destruccion",
+    "garantia",
+    "observaciones",
+    "fecha-egreso",
+    "responsable"
+];
+const PHOTO_IDS = ["foto-1", "foto-2"];
+const SESSION_TOKEN_KEY = "skynetSessionToken";
+
+let currentTareaId = "";
+let currentUsuario = "";
+
+function getSessionUser() {
+    return (localStorage.getItem("skynetSessionUser") || "").trim();
+}
+
+function getSessionToken() {
+    return (localStorage.getItem(SESSION_TOKEN_KEY) || "").trim();
+}
+
+function getSessionHeaders(extra) {
+    const usuario = getSessionUser() || currentUsuario;
+    const token = getSessionToken();
+    return {
+        ...(extra || {}),
+        ...(token ? { Authorization: "Bearer " + token } : {}),
+        ...(usuario ? { "X-Session-User": usuario, "X-Skynet-User": usuario } : {})
+    };
+}
+
+function addRow() {
+    const tableBody = document.getElementById("evalTableBody");
+    const row = tableBody.insertRow();
+
+    for (let i = 0; i < 3; i += 1) {
+        const cell = row.insertCell();
+        cell.contentEditable = "true";
+        cell.setAttribute("aria-label", ["Parte", "Estado", "Novedades"][i]);
+    }
+}
+
+function formatDateForInput(date) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return year + "-" + month + "-" + day;
+}
+
+function formatTimeForInput(date) {
+    const hours = String(date.getHours()).padStart(2, "0");
+    const minutes = String(date.getMinutes()).padStart(2, "0");
+    return hours + ":" + minutes;
+}
+
+function prefillDateTime() {
+    const now = new Date();
+    if (!document.getElementById("fecha").value) {
+        document.getElementById("fecha").value = formatDateForInput(now);
+    }
+    if (!document.getElementById("hora-ingreso").value) {
+        document.getElementById("hora-ingreso").value = formatTimeForInput(now);
+    }
+
+    const note = document.getElementById("prefillNote");
+    note.style.display = "block";
+    note.textContent = "Fecha y hora cargadas automaticamente al abrir el formulario.";
+}
+
+function setWorkflowStatus(message, isError) {
+    const status = document.getElementById("workflowStatus");
+    if (!status) {
+        return;
+    }
+
+    status.textContent = message;
+    status.style.background = isError ? "#fef2f2" : "#eff6ff";
+    status.style.color = isError ? "#991b1b" : "#1d4ed8";
+}
+
+function getQueryParams() {
+    return new URLSearchParams(window.location.search);
+}
+
+function setFieldValue(id, value) {
+    const field = document.getElementById(id);
+    if (field && value !== undefined && value !== null && value !== "") {
+        field.value = value;
+    }
+}
+
+function setFieldValueIfEmpty(id, value) {
+    const field = document.getElementById(id);
+    if (field && !field.value && value !== undefined && value !== null && value !== "") {
+        field.value = value;
+    }
+}
+
+function resetFormValues(preserveDateTime) {
+    FIELD_IDS.forEach((id) => {
+        if (preserveDateTime && (id === "fecha" || id === "hora-ingreso")) {
+            return;
+        }
+
+        const field = document.getElementById(id);
+        if (field) {
+            field.value = "";
+        }
+    });
+
+    document.querySelectorAll(".hardware input[type='checkbox']").forEach((checkbox) => {
+        checkbox.checked = false;
+    });
+
+    document.querySelectorAll("#evalTableBody td").forEach((cell) => {
+        cell.textContent = "";
+    });
+
+    PHOTO_IDS.forEach((id) => {
+        const input = document.getElementById(id);
+        const preview = document.querySelector('[data-photo-preview="' + id + '"]');
+        if (input) {
+            input.value = "";
+        }
+        if (preview) {
+            preview.removeAttribute("src");
+            preview.alt = "Sin foto cargada";
+        }
+    });
+}
+
+function normalizeText(value) {
+    return String(value || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
+}
+
+function checkHardwareOption(nombre) {
+    document.querySelectorAll(".hardware input[type='checkbox']").forEach((checkbox) => {
+        const label = checkbox.parentElement.textContent.trim();
+        if (label === nombre) {
+            checkbox.checked = true;
+        }
+    });
+}
+
+function markHardwareByText(text) {
+    const normalized = normalizeText(text);
+
+    if (normalized.includes("tablet") || normalized.includes("celular") || normalized.includes("sm-t")) {
+        checkHardwareOption("Tablet/Celular");
+    }
+
+    if (normalized.includes("laptop") || normalized.includes("notebook")) {
+        checkHardwareOption("Laptop");
+    }
+
+    if (normalized.includes("impresora")) {
+        checkHardwareOption("Impresora");
+    }
+
+    if (normalized.includes("monitor")) {
+        checkHardwareOption("Monitor");
+    }
+
+    if (normalized.includes("mouse")) {
+        checkHardwareOption("Mouse USB");
+    }
+
+    if (normalized.includes("teclado")) {
+        checkHardwareOption("Teclado USB");
+    }
+
+    if (normalized.includes("desktop") || normalized.includes("cpu")) {
+        checkHardwareOption("Desktop");
+    }
+}
+
+function escapeHtml(value) {
+    return String(value || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+function collectHardware() {
+    return Array.from(document.querySelectorAll(".hardware input[type='checkbox']")).map((checkbox) => ({
+        nombre: checkbox.parentElement.textContent.trim(),
+        checked: checkbox.checked
+    }));
+}
+
+function applyHardware(items) {
+    if (!Array.isArray(items)) {
+        return;
+    }
+
+    if (!items.some((item) => item.checked)) {
+        return;
+    }
+
+    const map = new Map(items.map((item) => [item.nombre, Boolean(item.checked)]));
+    document.querySelectorAll(".hardware input[type='checkbox']").forEach((checkbox) => {
+        const nombre = checkbox.parentElement.textContent.trim();
+        checkbox.checked = map.get(nombre) || false;
+    });
+}
+
+function collectEvaluationRows() {
+    return Array.from(document.querySelectorAll("#evalTableBody tr")).map((row) => {
+        const cells = row.querySelectorAll("td");
+        return {
+            parte: cells[0] ? cells[0].textContent.trim() : "",
+            estado: cells[1] ? cells[1].textContent.trim() : "",
+            novedades: cells[2] ? cells[2].textContent.trim() : ""
+        };
+    });
+}
+
+function collectPhotos() {
+    return PHOTO_IDS.map((id) => {
+        const preview = document.querySelector('[data-photo-preview="' + id + '"]');
+        return {
+            id,
+            nombre: preview ? preview.dataset.photoName || id : id,
+            src: preview && preview.getAttribute("src") ? preview.getAttribute("src") : ""
+        };
+    });
+}
+
+function applyPhotos(photos) {
+    if (!Array.isArray(photos)) {
+        return;
+    }
+
+    photos.forEach((photo) => {
+        const preview = document.querySelector('[data-photo-preview="' + photo.id + '"]');
+        if (preview && photo.src) {
+            preview.src = photo.src;
+            preview.alt = photo.nombre || "Foto cargada";
+        }
+    });
+}
+
+function readFileAsDataUrl(file) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error("No se pudo cargar la foto."));
+        reader.readAsDataURL(file);
+    });
+}
+
+function bindPhotoInputs() {
+    PHOTO_IDS.forEach((id) => {
+        const input = document.getElementById(id);
+        const preview = document.querySelector('[data-photo-preview="' + id + '"]');
+
+        if (!input || !preview) {
+            return;
+        }
+
+        input.addEventListener("change", async () => {
+            const file = input.files && input.files[0];
+            if (!file) {
+                return;
+            }
+
+            try {
+                preview.src = await readFileAsDataUrl(file);
+                preview.alt = preview.dataset.photoName || "Foto cargada";
+            } catch (error) {
+                setWorkflowStatus(error.message, true);
+            }
+        });
+    });
+}
+
+function applyEvaluationRows(rows) {
+    if (!Array.isArray(rows) || rows.length === 0) {
+        return;
+    }
+
+    const tableBody = document.getElementById("evalTableBody");
+    tableBody.innerHTML = "";
+
+    rows.forEach((item) => {
+        const row = tableBody.insertRow();
+        ["parte", "estado", "novedades"].forEach((key, index) => {
+            const cell = row.insertCell();
+            cell.contentEditable = "true";
+            cell.setAttribute("aria-label", ["Parte", "Estado", "Novedades"][index]);
+            cell.textContent = item[key] || "";
+        });
+    });
+}
+
+function collectFormData() {
+    const data = {};
+
+    FIELD_IDS.forEach((id) => {
+        const field = document.getElementById(id);
+        if (field) {
+            data[id] = field.value;
+        }
+    });
+
+    data.hardware = collectHardware();
+    data.evaluacion = collectEvaluationRows();
+    data.photos = collectPhotos();
+    return data;
+}
+
+async function renderReportHtml(data) {
+    const response = await fetch(REPORT_TEMPLATE_URL, { cache: "no-store" });
+
+    if (!response.ok) {
+        throw new Error("No se pudo cargar el formato base FOR HEL 8.");
+    }
+
+    const template = await response.text();
+    const documentTemplate = new DOMParser().parseFromString(template, "text/html");
+
+    FIELD_IDS.forEach((id) => {
+        documentTemplate.querySelectorAll('[data-field="' + id + '"]').forEach((element) => {
+            element.textContent = data[id] || "";
+        });
+    });
+
+    const selectedHardware = new Set((data.hardware || []).filter((item) => item.checked).map((item) => item.nombre));
+    documentTemplate.querySelectorAll("[data-hardware]").forEach((element) => {
+        if (selectedHardware.has(element.dataset.hardware)) {
+            element.classList.add("checked");
+        }
+    });
+
+    const tableBody = documentTemplate.querySelector("[data-evaluation-body]");
+    if (tableBody) {
+        const rows = (data.evaluacion || []).filter((row) => row.parte || row.estado || row.novedades);
+        tableBody.innerHTML = "";
+
+        if (rows.length === 0) {
+            tableBody.innerHTML = "<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>";
+        } else {
+            rows.forEach((row) => {
+                const tableRow = documentTemplate.createElement("tr");
+                ["parte", "estado", "novedades"].forEach((key) => {
+                    const cell = documentTemplate.createElement("td");
+                    cell.textContent = row[key] || "";
+                    tableRow.appendChild(cell);
+                });
+                tableBody.appendChild(tableRow);
+            });
+        }
+    }
+
+    const photoList = documentTemplate.querySelector("[data-photo-list]");
+    if (photoList) {
+        const photos = (data.photos || []).filter((photo) => photo.src);
+        photoList.innerHTML = photos.length
+            ? photos.map((photo) => (
+                '<figure><img src="' + photo.src + '" alt="' + escapeHtml(photo.nombre || "Foto") + '"><figcaption>' + escapeHtml(photo.nombre || "Foto") + '</figcaption></figure>'
+            )).join("")
+            : "<p>Sin fotos cargadas.</p>";
+    }
+
+    return "<!DOCTYPE html>\n" + documentTemplate.documentElement.outerHTML;
+}
+
+async function previsualizarPDF() {
+    const previewOverlay = document.getElementById("previewOverlay");
+    const previewFrame = document.getElementById("previewFrame");
+
+    try {
+        previewFrame.srcdoc = await renderReportHtml(collectFormData());
+        previewOverlay.classList.add("open");
+    } catch (error) {
+        setWorkflowStatus(error.message, true);
+    }
+}
+
+function cerrarPrevisualizacion() {
+    document.getElementById("previewOverlay").classList.remove("open");
+}
+
+function imprimirPrevisualizacion() {
+    const previewFrame = document.getElementById("previewFrame");
+
+    if (!previewFrame || !previewFrame.contentWindow) {
+        setWorkflowStatus("No hay previsualizacion disponible para imprimir.", true);
+        return;
+    }
+
+    previewFrame.contentWindow.focus();
+    previewFrame.contentWindow.print();
+}
+
+function downloadBlob(content, fileName, mimeType) {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = fileName;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+}
+
+async function descargar() {
+    try {
+        const html = await renderReportHtml(collectFormData());
+        const suffix = (currentTareaId || "sin_tarea").replace(/[^a-z0-9_-]+/gi, "_");
+        downloadBlob(html, PDF_FILE_NAME + "_" + suffix + ".html", "text/html;charset=utf-8");
+        setWorkflowStatus("Informe descargado en formato HTML imprimible.", false);
+    } catch (error) {
+        setWorkflowStatus(error.message, true);
+    }
+}
+
+function applyFormData(data) {
+    if (!data) {
+        return;
+    }
+
+    FIELD_IDS.forEach((id) => {
+        if (data[id] !== undefined && data[id] !== "") {
+            setFieldValue(id, data[id]);
+        }
+    });
+
+    applyHardware(data.hardware);
+    applyEvaluationRows(data.evaluacion);
+    applyPhotos(data.photos);
+}
+
+function applyTaskPayload(payload) {
+    const tarea = payload.tarea || {};
+    const equipo = payload.equipo || {};
+
+    if (tarea.formulario === "FOR_HEL_07" || tarea.formulario === "FOR_HEL_13") {
+        setWorkflowStatus("Esta tarea corresponde a " + tarea.formulario.replace("_", " ") + ". Abriendo el formato correcto...", false);
+        const targetUrl = tarea.formulario === "FOR_HEL_13"
+            ? "for_hel_13.html"
+            : "for_hel_optico.html?formulario=" + encodeURIComponent(tarea.formulario);
+        const joiner = targetUrl.includes("?") ? "&" : "?";
+        window.location.href = targetUrl + joiner + "tareaId=" + encodeURIComponent(tarea.id || currentTareaId) + "&usuario=" + encodeURIComponent(currentUsuario);
+        return;
+    }
+
+    currentTareaId = tarea.id || currentTareaId;
+    setFieldValue("tarea", tarea.numero || tarea.id);
+    setFieldValue("nombre", equipo.usuarioFinal || tarea.usuarioFinal || equipo.nombreEquipo || tarea.nombreEquipo);
+    setFieldValue("marca", equipo.marca || tarea.marca);
+    setFieldValue("modelo", equipo.modelo || tarea.modelo);
+    setFieldValue("serie", equipo.serie || tarea.serie);
+    setFieldValue("area", equipo.area);
+    setFieldValue("departamento", equipo.departamento || tarea.departamento);
+    setFieldValue("ciudad", equipo.ciudad);
+    setFieldValue("detalle", tarea.detalle);
+    setFieldValueIfEmpty("informacion", (equipo.imei || tarea.imei) ? "IMEI: " + (equipo.imei || tarea.imei) : "");
+
+    markHardwareByText([
+        equipo.nombreEquipo,
+        tarea.nombreEquipo,
+        equipo.marca,
+        tarea.marca,
+        equipo.modelo,
+        tarea.modelo,
+        tarea.detalle
+    ].join(" "));
+
+    if (payload.preinforme && payload.preinforme.datos) {
+        applyFormData(payload.preinforme.datos);
+        markHardwareByText([
+            equipo.nombreEquipo,
+            tarea.nombreEquipo,
+            equipo.marca,
+            tarea.marca,
+            equipo.modelo,
+            tarea.modelo,
+            tarea.detalle
+        ].join(" "));
+        setWorkflowStatus("Preinforme recuperado en estado " + payload.preinforme.estado + ".", false);
+        return;
+    }
+
+    setWorkflowStatus("Tarea cargada. Completa el preinforme FOR HEL 8.", false);
+}
+
+function cargarTarea() {
+    const params = getQueryParams();
+    currentTareaId = params.get("tareaId") || "";
+    currentUsuario = getSessionUser() || params.get("usuario") || "";
+
+    if (!currentTareaId) {
+        setWorkflowStatus("Formulario abierto sin tarea. Usa el dashboard para iniciar un preinforme conectado.", false);
+        return;
+    }
+
+    setWorkflowStatus("Cargando datos de tarea " + currentTareaId + "...", false);
+    resetFormValues(true);
+    setFieldValue("tarea", currentTareaId);
+
+    fetch(API + "/tareas/" + encodeURIComponent(currentTareaId) + "/iniciar?usuario=" + encodeURIComponent(currentUsuario) + "&tipoFormulario=" + encodeURIComponent(FORM_TYPE), {
+        headers: getSessionHeaders()
+    })
+        .then(async (response) => {
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                throw new Error(data.msg || "No se pudo cargar la tarea.");
+            }
+            return data;
+        })
+        .then(applyTaskPayload)
+        .catch((error) => setWorkflowStatus(error.message, true));
+}
+
+function guardarFlujo(action) {
+    if (!currentTareaId) {
+        setWorkflowStatus("No hay tarea conectada para guardar este preinforme.", true);
+        return;
+    }
+
+    const endpointByAction = {
+        guardar: "guardar",
+        salir: "guardar"
+    };
+    const endpoint = endpointByAction[action] || "guardar";
+    const datos = collectFormData();
+    const observacion = datos.observaciones || "";
+
+    setWorkflowStatus("Procesando " + endpoint + "...", false);
+
+    fetch(API + "/preinformes/" + encodeURIComponent(currentTareaId) + "/" + endpoint, {
+        method: "POST",
+        headers: getSessionHeaders({ "Content-Type": "application/json" }),
+        body: JSON.stringify({
+            usuario: currentUsuario,
+            tipoFormulario: FORM_TYPE,
+            datos,
+            observacion
+        })
+    })
+        .then(async (response) => {
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                throw new Error(data.msg || "No se pudo procesar el preinforme.");
+            }
+            return data;
+        })
+        .then((data) => {
+            setWorkflowStatus(data.msg + " Ultimo estado: " + data.preinforme.estado + ".", false);
+            if (action === "salir") {
+                window.location.href = "index.html";
+            }
+        })
+        .catch((error) => setWorkflowStatus(error.message, true));
+}
+
+function descargarPDF() {
+    const previousTitle = document.title;
+    document.title = PDF_FILE_NAME;
+    window.print();
+    document.title = previousTitle;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    prefillDateTime();
+    bindPhotoInputs();
+    cargarTarea();
+});
+</script>
+</head>
+
+<body>
+<div class="container">
+<div class="topbar">
+<a class="back-link" href="index.html">Volver al dashboard</a>
+    <a class="action-btn" href="red_interna.html" style="margin-left:8px;">Red Interna</a>
+<div class="topbar">
+<button class="action-btn" type="button" onclick="previsualizarPDF()">Previsualizar</button>
+<button class="action-btn" type="button" onclick="descargar()">Descargar</button>
+<button class="action-btn" type="button" onclick="guardarFlujo('guardar')">Guardar</button>
+</div>
+</div>
+
+<div class="header-title">FOR_HEL_08_INFORME_DE_EVALUACION_DE_EQUIPOS_VER_4_27_08_24</div>
+<div class="header-sub">CODIGO: FOR HEL 08 | VER: 4 (27-08-24)</div>
+<p id="prefillNote" class="prefill-note"></p>
+<p id="workflowStatus" class="workflow-status">Esperando datos de tarea.</p>
+
+<form>
+<div class="grid">
+<div><label for="fecha">Fecha</label><input id="fecha" type="date"></div>
+<div><label for="hora-ingreso">Hora de ingreso</label><input id="hora-ingreso" type="time"></div>
+
+<div><label for="nombre">Nombre</label><input id="nombre" type="text"></div>
+<div><label for="marca">Marca</label><input id="marca" type="text"></div>
+
+<div><label for="area">Area</label><input id="area" type="text"></div>
+<div><label for="modelo">Modelo</label><input id="modelo" type="text"></div>
+
+<div><label for="departamento">Departamento</label><input id="departamento" type="text"></div>
+<div><label for="serie">Serie</label><input id="serie" type="text"></div>
+
+<div><label for="tarea">Tarea</label><input id="tarea" type="text"></div>
+<div><label for="ciudad">Ciudad</label><input id="ciudad" type="text"></div>
+</div>
+
+<div class="section">
+<label>Tipo de problema (Hardware)</label>
+<div class="hardware">
+<label><input type="checkbox"> Desktop</label>
+<label><input type="checkbox"> Laptop</label>
+<label><input type="checkbox"> Impresora</label>
+
+<label><input type="checkbox"> Tablet/Celular</label>
+<label><input type="checkbox"> Mouse USB</label>
+<label><input type="checkbox"> Teclado USB</label>
+
+<label><input type="checkbox"> Monitor</label>
+<label><input type="checkbox"> Adaptador AC/DC</label>
+<label><input type="checkbox"> Otros</label>
+</div>
+</div>
+
+<div class="section full" id="detalle-section">
+<label for="detalle">Detalle del requerimiento</label>
+<textarea id="detalle"></textarea>
+</div>
+
+<div class="section full">
+<label for="trabajo">Trabajo realizado</label>
+<textarea id="trabajo"></textarea>
+</div>
+
+<div class="section full">
+<label for="partes">Partes empleadas</label>
+<textarea id="partes"></textarea>
+</div>
+
+<div class="section full">
+<label for="informacion">Informacion alojada en el equipo</label>
+<textarea id="informacion" class="compact-textarea"></textarea>
+</div>
+
+<div class="section grid">
+<div><label for="respaldo">Respaldo</label><select id="respaldo"><option>SI</option><option>NO</option></select></div>
+<div><label for="borrado">Borrado</label><select id="borrado"><option>SI</option><option>NO</option></select></div>
+<div><label for="destruccion">Destruccion fisica</label><select id="destruccion"><option>SI</option><option>NO</option></select></div>
+<div><label for="garantia">Garantia</label><select id="garantia"><option>SI</option><option>NO</option></select></div>
+</div>
+
+<div class="section full">
+<label for="observaciones">Observaciones</label>
+<textarea id="observaciones"></textarea>
+</div>
+
+<div class="section full">
+<label>Fotos del equipo</label>
+<div class="photos">
+<div class="photo-card">
+<label for="foto-1">Foto 1</label>
+<input id="foto-1" type="file" accept="image/*">
+<img data-photo-preview="foto-1" data-photo-name="Foto 1" alt="Sin foto cargada">
+</div>
+<div class="photo-card">
+<label for="foto-2">Foto 2</label>
+<input id="foto-2" type="file" accept="image/*">
+<img data-photo-preview="foto-2" data-photo-name="Foto 2" alt="Sin foto cargada">
+</div>
+</div>
+</div>
+
+<div class="section full">
+<label>Evaluacion del equipo</label>
+<table id="evalTable">
+<thead>
+<tr>
+<th>Parte</th>
+<th>Estado</th>
+<th>Novedades</th>
+</tr>
+</thead>
+<tbody id="evalTableBody">
+<tr>
+<td contenteditable="true" aria-label="Parte"></td>
+<td contenteditable="true" aria-label="Estado"></td>
+<td contenteditable="true" aria-label="Novedades"></td>
+</tr>
+</tbody>
+</table>
+<button type="button" class="action-btn" onclick="addRow()">Agregar fila</button>
+</div>
+
+<div class="section grid">
+<div><label for="fecha-egreso">Fecha de egreso</label><input id="fecha-egreso" type="date"></div>
+<div><label for="responsable">Responsable</label><input id="responsable" type="text"></div>
+</div>
+
+<div class="action-row">
+<button class="action-btn" type="button" onclick="previsualizarPDF()">Previsualizar</button>
+<button class="action-btn" type="button" onclick="descargar()">Descargar</button>
+<button class="action-btn" type="button" onclick="guardarFlujo('guardar')">Guardar</button>
+<button class="action-btn" type="button" onclick="guardarFlujo('salir')">Guardar y salir</button>
+</div>
+</form>
+</div>
+
+<div id="previewOverlay" class="preview-overlay" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+<div class="preview-panel">
+<div class="preview-head">
+<h2 id="previewTitle">Previsualizacion del PDF</h2>
+<button class="action-btn" type="button" onclick="cerrarPrevisualizacion()">Cerrar</button>
+</div>
+<iframe id="previewFrame" class="preview-content" title="Previsualizacion del informe FOR HEL 8"></iframe>
+<div class="preview-actions">
+<button class="action-btn" type="button" onclick="imprimirPrevisualizacion()">Imprimir o guardar PDF</button>
+<button class="action-btn" type="button" onclick="cerrarPrevisualizacion()">Seguir editando</button>
+</div>
+</div>
+</div>
+</body>
+</html>

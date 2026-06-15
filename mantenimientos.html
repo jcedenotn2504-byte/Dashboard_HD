@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mantenimientos | SKYNET 2.5</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top-shell">
+<a class="brand-mini" href="index.html#inicio" aria-label="Inicio SKYNET">
+<img src="assets/telconet-skynet-logo.png" alt="Telconet Latam">
+<span>SKYNET 2.5</span>
+</a>
+<nav class="main-nav" aria-label="Navegacion principal">
+<a href="index.html#inicio">Inicio</a>
+<a href="manuales/">Manuales</a>
+<a href="index.html#tareas-telcos">Tareas Telco</a>
+<a href="puertos.html">Consulta Puertos</a>
+<a href="index.html#consultas-cert">Tareas Automaticas CERT</a>
+<a href="mantenimientos.html">Mantenimientos</a>
+<a href="links-interes.html">Links de interes</a>
+</nav>
+<div class="session-pill" aria-label="Sesion activa">
+<span id="sessionUserLabel"></span>
+<button id="btnLogout" type="button">Salir</button>
+</div>
+</header>
+
+<main class="layout">
+<div id="passwordWarningBanner" class="password-warning" hidden>
+<span id="passwordWarningText"></span>
+<a id="passwordWarningLink" href="change-password.html">Cambiar clave</a>
+</div>
+
+<section id="mantenimientos" class="section-block maintenance-panel maintenance-page-panel">
+<div class="section-head">
+<div>
+<span class="eyebrow">Operacion</span>
+<h1>Mantenimientos</h1>
+</div>
+<span class="status-chip muted">Estructura visual lista</span>
+</div>
+
+<div class="maintenance-grid">
+<article class="maintenance-card accent-blue">
+<span class="module-icon">PC</span>
+<h3>Mantenimientos Equipos de Computacion y Auxiliares</h3>
+<p>Base preparada para conectar formularios, tablas o reportes de equipos de usuario final.</p>
+<button class="secondary-inline" type="button" disabled>Preparado</button>
+</article>
+
+<article class="maintenance-card accent-green">
+<span class="module-icon">OE</span>
+<h3>Mantenimientos Equipos Opticos y de Empalme</h3>
+<p>Seccion independiente para el seguimiento de OTDR, power meter, fusionadoras y accesorios opticos.</p>
+<button class="secondary-inline" type="button" disabled>Preparado</button>
+</article>
+
+<article class="maintenance-card accent-coral">
+<span class="module-icon">ME</span>
+<h3>Mantenimientos Equipos de Medicion Electrica</h3>
+<p>Espacio listo para integrar el flujo de medicion electrica y sus reportes asociados.</p>
+<button class="secondary-inline" type="button" disabled>Preparado</button>
+</article>
+</div>
+</section>
+</main>
+
+<script src="js/app.js"></script>
+</body>
+</html>

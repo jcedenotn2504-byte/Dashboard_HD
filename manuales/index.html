@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manuales de Soporte</title>
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background:
+        radial-gradient(circle at top left, rgba(116, 198, 157, 0.25), transparent 28%),
+        linear-gradient(135deg, #081c15, #1b4332);
+    color: #102a1f;
+    min-height: 100vh;
+}
+
+.page {
+    width: min(1150px, 100%);
+    margin: 0 auto;
+    padding: 28px;
+}
+
+.panel {
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 24px;
+    box-shadow: 0 18px 45px rgba(8, 28, 21, 0.18);
+    padding: 28px;
+}
+
+.eyebrow {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #2d6a4f;
+}
+
+h1 {
+    margin: 8px 0 12px;
+    font-size: clamp(2rem, 4vw, 3rem);
+}
+
+p {
+    margin: 0;
+    line-height: 1.6;
+    color: #456357;
+}
+
+.actions {
+    margin-top: 20px;
+}
+
+.back-link {
+    display: inline-block;
+    text-decoration: none;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: #102a1f;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.status {
+    margin-top: 22px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: #edf6f1;
+    color: #24543e;
+}
+
+.category-list {
+    margin-top: 20px;
+    display: grid;
+    gap: 22px;
+}
+
+.category-card {
+    padding: 20px;
+    border-radius: 20px;
+    background: #f8fbf9;
+    border: 1px solid #ddebe3;
+}
+
+.category-card h2 {
+    margin: 0 0 4px;
+    font-size: 1.3rem;
+}
+
+.category-card p {
+    margin-bottom: 16px;
+}
+
+.manual-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 14px;
+}
+
+.manual-list li a {
+    display: block;
+    padding: 18px 20px;
+    border-radius: 18px;
+    background: #ffffff;
+    border: 1px solid #ddebe3;
+    text-decoration: none;
+    color: #102a1f;
+    box-shadow: 0 10px 24px rgba(16, 42, 31, 0.07);
+}
+
+.manual-list strong {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 1.08rem;
+}
+
+.manual-file {
+    display: block;
+    color: #587165;
+}
+
+.manual-meta {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: #edf6f1;
+    color: #24543e;
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+code {
+    background: #f1f5f3;
+    padding: 2px 6px;
+    border-radius: 6px;
+}
+
+@media (max-width: 640px) {
+    .page {
+        padding: 16px;
+    }
+
+    .panel,
+    .category-card {
+        padding: 18px;
+        border-radius: 18px;
+    }
+}
+</style>
+</head>
+<body>
+<main class="page">
+    <section class="panel">
+        <span class="eyebrow">Soporte</span>
+        <h1>Manuales y Guias</h1>
+        <p>Aqui se listan los manuales y documentos de soporte disponibles dentro de la carpeta <code>manuales</code>, incluyendo archivos PDF y Word.</p>
+
+        <div class="actions">
+            <a class="back-link" href="../index.html">Volver al dashboard</a>
+        </div>
+
+        <p id="status" class="status">Cargando manuales...</p>
+        <div id="categoryList" class="category-list"></div>
+    </section>
+</main>
+
+<script>
+function categorizarManual(manual) {
+    const texto = (manual.nombre + " " + manual.archivo).toLowerCase();
+
+    if (texto.includes("sophos") || texto.includes("2fa") || texto.includes("bitlocker") || texto.includes("veracrypt") || texto.includes("keepass")) {
+        return "Seguridad";
+    }
+
+    if (texto.includes("vpn") || texto.includes("fortios") || texto.includes("red") || texto.includes("telnet") || texto.includes("zoiper") || texto.includes("3cx") || texto.includes("linphone")) {
+        return "Redes y Telefonia";
+    }
+
+    if (texto.includes("vdi") || texto.includes("rhevm") || texto.includes("cloud client")) {
+        return "VDI y Virtualizacion";
+    }
+
+    if (texto.includes("sam") || texto.includes("nokia")) {
+        return "Aplicativos";
+    }
+
+    if (texto.includes("reglamento")) {
+        return "Normativa";
+    }
+
+    return "General";
+}
+
+function crearBloqueCategoria(nombreCategoria, manuales) {
+    const card = document.createElement("section");
+    card.className = "category-card";
+
+    const titulo = document.createElement("h2");
+    titulo.textContent = nombreCategoria;
+
+    const descripcion = document.createElement("p");
+    descripcion.textContent = "Documentos disponibles: " + manuales.length;
+
+    const lista = document.createElement("ul");
+    lista.className = "manual-list";
+
+    manuales.forEach((manual) => {
+        const item = document.createElement("li");
+        item.innerHTML =
+            '<a href="' + manual.ruta + '" target="_blank" rel="noopener noreferrer">' +
+            '<strong>' + manual.nombre + '</strong>' +
+            '<span class="manual-file">' + manual.archivo + '</span>' +
+            '<span class="manual-meta">' + manual.tipo + '</span>' +
+            '</a>';
+        lista.appendChild(item);
+    });
+
+    card.appendChild(titulo);
+    card.appendChild(descripcion);
+    card.appendChild(lista);
+
+    return card;
+}
+
+async function cargarManuales() {
+    const status = document.getElementById("status");
+    const categoryList = document.getElementById("categoryList");
+
+    try {
+        const response = await fetch("/api/manuales");
+        const manuales = await response.json();
+
+        if (!response.ok) {
+            throw new Error(manuales.msg || "No se pudieron cargar los manuales.");
+        }
+
+        categoryList.innerHTML = "";
+
+        if (!Array.isArray(manuales) || manuales.length === 0) {
+            status.textContent = "Aun no hay manuales visibles en la carpeta. Cuando agregues archivos PDF, DOC o DOCX en /manuales, apareceran listados aqui.";
+            return;
+        }
+
+        const grupos = {};
+
+        manuales.forEach((manual) => {
+            const categoria = categorizarManual(manual);
+            if (!grupos[categoria]) {
+                grupos[categoria] = [];
+            }
+            grupos[categoria].push(manual);
+        });
+
+        const categoriasOrdenadas = Object.keys(grupos).sort((a, b) => a.localeCompare(b, "es"));
+
+        status.textContent = "Se encontraron " + manuales.length + (manuales.length === 1 ? " manual o guia." : " manuales o guias.");
+
+        categoriasOrdenadas.forEach((categoria) => {
+            categoryList.appendChild(crearBloqueCategoria(categoria, grupos[categoria]));
+        });
+    } catch (error) {
+        categoryList.innerHTML = "";
+        status.textContent = error.message + " Verifica que abras esta pagina desde http://localhost:3000/manuales/ y no como archivo local.";
+    }
+}
+
+document.addEventListener("DOMContentLoaded", cargarManuales);
+</script>
+</body>
+</html>

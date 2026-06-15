@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SKYNET 2.5 | Help Desk</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top-shell">
+<a class="brand-mini" href="#inicio" aria-label="Inicio SKYNET">
+<img src="assets/telconet-skynet-logo.png" alt="Telconet Latam">
+<span>SKYNET 2.5</span>
+</a>
+<nav class="main-nav" aria-label="Navegacion principal">
+<a href="#inicio">Inicio</a>
+<a href="manuales/">Manuales</a>
+<a href="#tareas-telcos">Tareas Telco</a>
+<a href="puertos.html">Consulta Puertos</a>
+<a href="#consultas-cert">Tareas Automáticas CERT</a>
+<a href="mantenimientos.html">Mantenimientos</a>
+<a href="links-interes.html">Links de interés</a>
+	<a href="red_interna.html">Red Interna</a>
+</nav>
+<div class="session-pill" aria-label="Sesion activa">
+<span id="sessionUserLabel"></span>
+<button id="btnLogout" type="button">Salir</button>
+</div>
+</header>
+
+<main class="layout">
+<div id="passwordWarningBanner" class="password-warning" hidden>
+<span id="passwordWarningText"></span>
+<a id="passwordWarningLink" href="change-password.html">Cambiar clave</a>
+</div>
+
+<section id="inicio" class="hero-panel">
+<div class="hero-copy">
+<span class="eyebrow">Panel operativo </span>
+<h1>Help Desk </h1>
+<p>Si te ha gustado esta aplicacion y te ha ayudado mucho nos puedes dejar muestras de tu afecto en la siguiente cuenta 6237889900 del BDP o comprar algo bonito en nuestra tienda.</p>
+<div class="hero-actions">
+<a class="primary-action" href="#tareas-telcos">Ver tareas</a>
+<a class="secondary-action" href="manuales/">Ver manuales</a>
+</div>
+</div>
+<aside class="hero-card">
+<img class="hero-card-image" id="heroHoverImage" src="assets/nuevo.jpeg" alt="Equipo Help Desk">
+<audio id="heroHoverAudio" preload="auto">
+<source src="assets/WhatsApp%20Audio%202026-05-28%20at%201.42.57%20PM.mpeg" type="audio/mpeg">
+</audio>
+</aside>
+</section>
+
+<section id="formularios" class="section-block ui-hidden">
+<div class="section-head">
+<div>
+<span class="eyebrow">Documentos</span>
+<h2>Formularios</h2>
+</div>
+<a class="ghost-link" href="links-interes.html">Links de interés</a>
+</div>
+
+<div class="form-grid">
+<article class="module-card accent-green">
+<span class="module-icon">07</span>
+<h3>FOR HEL 7</h3>
+<p>Informe optico para OTDR y Power Meter con calculos de pasa/no pasa.</p>
+<div class="card-actions">
+<a href="for_hel_optico.html?formulario=FOR_HEL_07">Abrir modulo</a>
+<a href="formatos-informes/FOR_HEL_07_Informe_de_resultados-.xlsx">Plantilla XLSX</a>
+</div>
+</article>
+
+<article class="module-card accent-blue">
+<span class="module-icon">08</span>
+<h3>FOR HEL 8</h3>
+<p>Informe de evaluacion de equipos con dos fotos visibles y persistentes.</p>
+<div class="card-actions">
+<a href="helpdesk_final_mejorado.html">Abrir modulo</a>
+<a href="formatos-informes/FOR_HEL_08_INFORME_DE_EVALUACION_DE_EQUIPOS_VER_4_27_08_2024.xlsx">Plantilla XLSX</a>
+</div>
+</article>
+
+<article class="module-card accent-coral">
+<span class="module-icon">13</span>
+<h3>FOR HEL 13</h3>
+<p>Informe de mantenimiento para pinzas y medicion electrica. Plantilla integrada como documento consultable.</p>
+<div class="card-actions">
+<a href="for_hel_13.html">Abrir modulo</a>
+<a href="formatos-informes/FOR_HEL_13__INFORME%20DE%20MANTENIMIENTO%20-%20VER%201_PINZAS-131386224-mariovela%20%282%29.xlsx">Ver XLSX</a>
+</div>
+</article>
+</div>
+</section>
+
+<section class="work-grid">
+<section id="tareas-telcos" class="section-block panel-card">
+<div class="section-head">
+<div>
+<span class="eyebrow">Telcos</span>
+<h2>Tareas por usuario</h2>
+</div>
+<span id="refreshBadge" class="refresh-badge">Auto 5 min</span>
+</div>
+
+<div class="task-controls">
+<label for="usuarioTareas">Usuario</label>
+<div class="task-controls-row">
+<input id="usuarioTareas" type="text" value="" placeholder="Usuario Telcos" autocomplete="username" spellcheck="false">
+<select id="estadoTareas" aria-label="Estado de tarea">
+<option value="Pausada" selected>Pausadas / reasignadas</option>
+<option value="Reasignada">Reasignadas</option>
+<option value="Asignada">Asignadas</option>
+<option value="En Proceso">En proceso</option>
+<option value="Pendiente">Pendientes</option>
+<option value="Finalizada">Finalizadas</option>
+</select>
+<select id="limiteTareas" aria-label="Cantidad de tareas">
+<option value="50">50 tareas</option>
+<option value="100" selected>100 tareas</option>
+<option value="200">200 tareas</option>
+</select>
+<button class="action-inline" id="btnSincronizarTareas" type="button">Buscar tareas</button>
+</div>
+<label for="accionObservacion">Observacion para Play/Pausar</label>
+<textarea id="accionObservacion" rows="3" placeholder="Escribe una observacion antes de ejecutar una accion."></textarea>
+</div>
+
+<p id="apiStatusMessage" class="status-chip">Listo para consultar hasta 100 tareas Telcos.</p>
+<div id="tareasPendientesResult" class="task-list">
+<p class="api-preview-title">Tareas encontradas</p>
+<p class="info-text">Presiona Buscar tareas para sincronizar y pausar nuevas tareas asignadas.</p>
+</div>
+
+<section id="foroOperativo" class="forum-panel" aria-label="Foro operativo">
+<div class="forum-head">
+<div>
+<span class="eyebrow">Foro</span>
+<h3>Conversaciones operativas</h3>
+</div>
+<button class="secondary-inline" id="btnForoActualizar" type="button">Actualizar</button>
+</div>
+
+<form id="foroForm" class="forum-form">
+<input id="foroTitulo" type="text" maxlength="100" placeholder="Asunto" autocomplete="off" spellcheck="false">
+<textarea id="foroMensaje" rows="3" maxlength="2000" placeholder="Escribe una novedad o consulta"></textarea>
+<button class="action-inline" type="submit">Publicar</button>
+</form>
+<div id="foroReplyTarget" class="forum-reply-target" hidden>
+<span id="foroReplyText"></span>
+<button id="btnForoCancelarRespuesta" type="button">Cancelar</button>
+</div>
+
+<p id="foroStatus" class="status-chip muted">Listo para cargar conversaciones.</p>
+<div id="foroMensajes" class="forum-list"></div>
+</section>
+</section>
+
+<aside id="consultas-cert" class="section-block cert-card">
+<div class="cert-automation-panel">
+<div class="cert-panel-head">
+<span>CERT</span>
+<h2>Tareas Automáticas</h2>
+<p>Procesos rapidos para usuarios y perfiles.</p>
+</div>
+
+<div class="admin-special-grid" id="adminSpecialTasksContainer" aria-label="Tareas especiales de administrador">
+<article class="admin-special-task" data-task-key="vpn_groups">
+<h3>Perfiles de Usuario</h3>
+<div class="admin-task-row">
+<span>Perfil</span>
+<input type="text" placeholder="Ingrese usuario" autocomplete="off" spellcheck="false" aria-label="Perfiles de Usuario target">
+<button type="button">Ejecutar</button>
+</div>
+</article>
+
+<article class="admin-special-task" data-task-key="unlock_user">
+<h3>Desbloquear Usuario</h3>
+<div class="admin-task-row">
+<span>Desbloquear</span>
+<input type="text" placeholder="Ingrese usuario" autocomplete="off" spellcheck="false" aria-label="Desbloquear Usuario target">
+<button type="button">Ejecutar</button>
+</div>
+</article>
+
+<article class="admin-special-task" data-task-key="enable_user">
+<h3>Habilitar Usuario</h3>
+<div class="admin-task-row">
+<span>Activar</span>
+<input type="text" placeholder="Ingrese usuario" autocomplete="off" spellcheck="false" aria-label="Habilitar Usuario target">
+<button type="button">Ejecutar</button>
+</div>
+</article>
+
+<article class="admin-special-task" data-task-key="assign_token">
+<h3>Asignar Token Usuario</h3>
+<div class="admin-task-row">
+<span>Agregar Token</span>
+<input type="text" placeholder="Ingrese usuario" autocomplete="off" spellcheck="false" aria-label="Asignar Token Usuario target">
+<button type="button">Ejecutar</button>
+</div>
+</article>
+
+<article class="admin-special-task" data-task-key="reset_token">
+<h3>Resetear Token Usuario</h3>
+<div class="admin-task-row">
+<span>Resetear Token</span>
+<input type="text" placeholder="Ingrese usuario" autocomplete="off" spellcheck="false" aria-label="Resetear Token Usuario target">
+<button type="button">Ejecutar</button>
+</div>
+</article>
+
+<article class="admin-special-task" data-task-key="remove_token">
+<h3>Retirar Token Usuario</h3>
+<div class="admin-task-row">
+<span>Retirar Token</span>
+<input type="text" placeholder="Ingrese usuario" autocomplete="off" spellcheck="false" aria-label="Retirar Token Usuario target">
+<button type="button">Ejecutar</button>
+</div>
+</article>
+
+<article class="admin-special-task profile-task" data-profile-key="assign_vpn_profile" data-profile-type="vpn">
+<h3>Asignar Perfil VPN</h3>
+<div class="admin-task-row admin-task-row-wide">
+<input class="cert-profile-department" type="text" placeholder="Departamento" autocomplete="off" spellcheck="false" aria-label="Departamento VPN">
+<select class="cert-profile-select" aria-label="Perfiles VPN disponibles">
+<option value="">Seleccione perfil</option>
+</select>
+<input class="cert-profile-target" type="text" placeholder="Usuario destino" autocomplete="off" spellcheck="false" aria-label="Usuario destino VPN">
+<button type="button">Ejecutar</button>
+</div>
+</article>
+
+<article class="admin-special-task profile-task" data-profile-key="assign_lan_profile" data-profile-type="lan">
+<h3>Asignar Perfil LAN</h3>
+<div class="admin-task-row admin-task-row-wide">
+<input class="cert-profile-department" type="text" placeholder="Departamento" autocomplete="off" spellcheck="false" aria-label="Departamento LAN">
+<select class="cert-profile-select" aria-label="Perfiles LAN disponibles">
+<option value="">Seleccione perfil</option>
+</select>
+<input class="cert-profile-target" type="text" placeholder="Usuario destino" autocomplete="off" spellcheck="false" aria-label="Usuario destino LAN">
+<button type="button">Ejecutar</button>
+</div>
+</article>
+
+<article class="admin-special-task profile-task" data-profile-key="remove_vpn_profile" data-profile-type="vpn" data-profile-requires-department="false">
+<h3>Retirar Perfil VPN</h3>
+<div class="admin-task-row admin-task-row-wide">
+<span>Retirar</span>
+<input class="cert-profile-target" type="text" placeholder="Usuario destino" autocomplete="off" spellcheck="false" aria-label="Usuario destino VPN">
+<input class="cert-profile-value" type="text" placeholder="Perfil a retirar" autocomplete="off" spellcheck="false" aria-label="Perfil VPN a retirar">
+<button type="button">Ejecutar</button>
+</div>
+</article>
+
+<article class="admin-special-task profile-task" data-profile-key="remove_lan_profile" data-profile-type="lan" data-profile-requires-department="false">
+<h3>Retirar Perfil LAN</h3>
+<div class="admin-task-row admin-task-row-wide">
+<span>Retirar</span>
+<input class="cert-profile-target" type="text" placeholder="Usuario destino" autocomplete="off" spellcheck="false" aria-label="Usuario destino LAN">
+<input class="cert-profile-value" type="text" placeholder="Perfil a retirar" autocomplete="off" spellcheck="false" aria-label="Perfil LAN a retirar">
+<button type="button">Ejecutar</button>
+</div>
+</article>
+</div>
+
+<p id="autoTaskStatus" class="status-chip muted">Listo para ejecutar tareas CERT.</p>
+
+<div class="series-validator-panel" id="seriesValidatorPanel">
+<div class="series-validator-head">
+<span>Validador</span>
+<h3>Validador series</h3>
+<p>Consulta informacion Telcos por numero de serie.</p>
+</div>
+<div class="series-validator-row">
+<input id="seriesValidatorInput" type="text" placeholder="Pega la serie" autocomplete="off" spellcheck="false">
+<button id="seriesValidatorButton" type="button">Buscar</button>
+</div>
+<div class="series-validator-filters">
+<input id="seriesCustodioInput" type="text" placeholder="Login custodio" autocomplete="off" spellcheck="false">
+<input id="seriesNombreCustodioInput" type="text" placeholder="Nombre custodio" autocomplete="off" spellcheck="false">
+<select id="seriesEstadoInput" aria-label="Estado NAF">
+<option value="">Todos los estados</option>
+<option value="Asignado">Asignado</option>
+<option value="Generado">Generado</option>
+<option value="Regularizado">Regularizado</option>
+</select>
+<input id="seriesTipoArticuloInput" type="text" placeholder="Tipo artículo" autocomplete="off" spellcheck="false">
+</div>
+<p id="seriesValidatorStatus" class="status-chip muted">Listo para consultar una serie.</p>
+<div id="seriesValidatorResult" class="series-validator-result" hidden></div>
+</div>
+</div>
+</aside>
+</section>
+
+</main>
+
+<script src="js/app.js"></script>
+<script src="js/components/adminSpecialTasks.js"></script>
+<script src="js/components/seriesValidator.js"></script>
+</body>
+</html>

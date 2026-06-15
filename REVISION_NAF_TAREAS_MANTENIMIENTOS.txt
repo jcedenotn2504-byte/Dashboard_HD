@@ -1,0 +1,77 @@
+REVISION NAF / TAREAS POR USUARIO / MANTENIMIENTOS
+Fecha: 2026-05-14
+
+1. Dependencias faltantes
+- No se agregaron dependencias nuevas.
+- Para validar visualmente con navegador automatizado no hay Playwright/Puppeteer instalado en el proyecto. La validacion realizada fue por pruebas unitarias, verificacion HTTP local y revision responsive por CSS.
+
+2. Archivos modificados
+- index.html
+- css/style.css
+- js/app.js
+- js/components/seriesValidator.js
+- controllers/tareas.controller.js
+- services/tareasApi.service.js
+- services/series_validator.service.js
+- tests/test_series_validator.js
+- tests/test_tareas_limit.js
+- .env.example
+- docs/API_TAREAS_PENDIENTE.md
+- REVISION_NAF_TAREAS_MANTENIMIENTOS.txt
+
+3. Modulo NAF
+- Flujo actual: primero consulta el endpoint de serie configurado en TELCOS_SERIES_API_PATH y, si existe, TELCOS_SERIES_API_ALT_PATH.
+- Normaliza campos como SERIE, RESPONSABLE, CLIENTE, ESTADO_NAF, ESTADO_TELCOS, UBICACION, DESCRIPCION, ARTICULO_ID, NO_ARTICULO, NOMBRE_CUSTODIO, LOGIN_CUSTODIO, FECHA_ASIGNACION y CANTIDAD.
+- Si no encuentra registros por serie y se informa LOGIN_CUSTODIO o NOMBRE_CUSTODIO, consulta el endpoint TELCOS_ASSIGNED_EQUIPMENT_PATH:
+  /coreUtility/api/operation/dynamic/consultarEquiposAsignadosEmpleadoTN
+- El historial se filtra localmente contra SERIE, ARTICULO_ID y NO_ARTICULO para cubrir casos como codigos NAF/articulos que no son serie fisica.
+- Se corrigio el corte prematuro cuando la consulta por serie devuelve HTTP 400 recuperable. Ahora intenta historial por custodio antes de responder error.
+- Para un valor como 915278 sin custodio, la respuesta esperada es "no encontrado" con detalle de fuentes consultadas y recomendacion. Con login o nombre de custodio, el sistema puede buscarlo como ARTICULO_ID o NO_ARTICULO en el historial.
+
+4. Modulo Tareas por Usuario
+- Se agrego selector de cantidad: 50, 100 o 200 tareas.
+- Backend y frontend ahora pasan limitValues; ya no queda fijo en 25.
+- La lista de tareas usa scroll interno y pagina localmente de 8 en 8.
+- Se agregaron controles Anterior / Siguiente / numero de pagina.
+- El modulo de redes ya no deberia bajar indefinidamente por crecimiento de la lista de tareas.
+
+5. Modulo Mantenimientos
+- Se agrego seccion final en el index: Mantenimientos.
+- Submodulos creados:
+  a) Mantenimientos Equipos de Computacion y Auxiliares
+  b) Mantenimientos Equipos Opticos y de Empalme
+  c) Mantenimientos Equipos de Medicion Electrica
+- Quedo como estructura visual lista para conectar formularios, tablas o reportes.
+
+6. Problemas encontrados
+- La busqueda NAF por valores numericos como 915278 puede fallar si se envia solo como SERIE, porque el API de serie puede responder HTTP 400 o data vacia.
+- El endpoint correcto para articulos/codigos NAF requiere al menos LOGIN_CUSTODIO o NOMBRE_CUSTODIO.
+- El modulo de tareas estaba solicitando bloques de 25 y renderizando toda la lista sin contencion visual.
+- El servidor local que estaba corriendo necesitaba reinicio para cargar cambios backend.
+
+7. Recomendaciones
+- Al buscar articulos NAF que no sean serie fisica, ingresar login o nombre del custodio.
+- Mantener TASKS_API_LIMIT_VALUES en 50 como valor base y usar 100/200 solo cuando el usuario necesite revisar mas historial.
+- Cuando se conecte Mantenimientos, reutilizar la estructura de tarjetas actual para abrir formularios o reportes sin cambiar el flujo principal.
+- Si se desea validacion visual automatizada de escritorio/movil, instalar Playwright como dependencia de desarrollo.
+
+8. Validacion realizada
+- node --check js/app.js
+- node --check js/components/seriesValidator.js
+- node --check services/series_validator.service.js
+- node --check services/tareasApi.service.js
+- npm.cmd test
+- Resultado de pruebas: 46/46 aprobadas.
+- Servidor local reiniciado y validado en http://127.0.0.1:3000.
+- Verificacion HTTP confirmo presencia de:
+  - id="mantenimientos"
+  - id="limiteTareas"
+  - id="seriesNombreCustodioInput"
+
+9. Pasos para ejecutar o validar
+- Abrir http://127.0.0.1:3000.
+- En Tareas por usuario, ingresar usuario, escoger estado y cantidad, luego Buscar tareas.
+- Confirmar que la lista se desplaza dentro del contenedor y que la paginacion funciona.
+- En Validador series, probar una serie fisica directa.
+- Para codigos como 915278, agregar LOGIN_CUSTODIO o NOMBRE_CUSTODIO y consultar nuevamente.
+- Revisar la seccion Mantenimientos al final del dashboard en escritorio y movil.

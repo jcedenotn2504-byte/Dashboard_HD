@@ -1,0 +1,78 @@
+INTEGRACION CONSULTA PUERTOS / NAF / HEL
+Fecha: 2026-05-13
+
+1. Dependencias faltantes o requeridas
+- No se agregaron dependencias npm nuevas.
+- Para ejecutar la consulta real de puertos se requiere Python 3 y:
+  pip install -r requirements-consulta-puertos.txt
+- Variables necesarias para consulta de puertos:
+  PUERTOS_PYTHON_BIN=python
+  PUERTOS_JUMP_HOST=<ip o host del servidor de salto>
+  PUERTOS_SWITCH_USER=telcoadmin
+  PUERTOS_SWITCH_PASSWORD=<opcional, clave plana solo en entorno seguro>
+  PUERTOS_SWITCH_PASSWORD_ENCRYPTED=<opcional, clave cifrada>
+  PUERTOS_FERNET_KEY=<requerida si se usa clave cifrada>
+- El servidor donde corre el dashboard debe tener salida SSH al servidor de salto y desde ese salto a los switches.
+
+2. Archivos modificados o agregados
+- server.js
+- index.html
+- css/style.css
+- js/app.js
+- js/components/adminSpecialTasks.js
+- js/components/seriesValidator.js
+- js/components/consultaPuertos.js
+- routes/consulta_puertos.routes.js
+- controllers/consulta_puertos.controller.js
+- services/consulta_puertos.service.js
+- scripts/consulta_puertos_worker.py
+- data/consulta_puertos_switches.json
+- data/cases.json
+- services/admin_special_tasks.js
+- services/series_validator.service.js
+- tests/test_consulta_puertos.js
+- tests/test_series_validator.js
+- for_hel_13.html
+- for_hel_optico.html
+- helpdesk_final_mejorado.html
+- assets/telconet-latam-logo.png
+- requirements-consulta-puertos.txt
+- .env.example
+
+3. Problemas encontrados
+- El ZIP contenia un bot de mensajeria con token hardcodeado, SQLite y callbacks propios de chat. No era integrable directamente al dashboard sin separar la logica de red.
+- El ZIP tambien traia credenciales cifradas en su .env. No se copiaron secretos al dashboard.
+- El FOR HEL 13 actual no incluia la seccion LECTURAS del XLS ni respetaba completamente el encabezado con logo/codigo.
+- HEL 8 redirigia las tareas FOR_HEL_13 hacia el formulario optico; ahora redirige a for_hel_13.html.
+- El modulo NAF/validador de series solo normalizaba pocas formas de respuesta. Ahora acepta arrays directos, payloads anidados y objetos directos con campos de equipo.
+- El frontend usaba fallbacks a http://localhost:3000/api. Se cambio a window.location.origin + /api para no romper acceso desde otro equipo.
+- El fallback local de casos usaba un identificador heredado del chat. Se renombro a requester_id.
+
+4. Informacion que devuelve actualmente NAF
+- Endpoint: GET/POST /api/series-validator?serie=<serie>
+- Respuesta exitosa:
+  ok: true
+  serie: serie consultada
+  total: cantidad de registros normalizados
+  equipo: primer registro normalizado
+  data: lista completa normalizada
+- Campos normalizados en equipo:
+  serie, responsable, cliente, descripcion, estado_naf, estado_telcos, ubicacion, tipo_articulo, no_articulo, marca, modelo, raw.
+- Si no hay datos devuelve 404 con ok=false y error claro.
+
+5. Recomendaciones
+- Mantener las claves de switches solo en .env del servidor, nunca en frontend ni repositorio.
+- Preferir PUERTOS_SWITCH_PASSWORD_ENCRYPTED + PUERTOS_FERNET_KEY sobre PUERTOS_SWITCH_PASSWORD.
+- Validar la consulta de puertos desde la red interna antes de exponerla a usuarios finales.
+- Revisar que los nombres/IP del catalogo data/consulta_puertos_switches.json coincidan con la base real.
+- Si el volumen de backups crece, agregar limpieza programada en generated-informes/consulta-puertos.
+
+6. Pasos para ejecutar o validar
+1. Copiar las variables nuevas de .env.example al .env real y completar PUERTOS_JUMP_HOST y clave de switch.
+2. Instalar dependencias Python: pip install -r requirements-consulta-puertos.txt
+3. Ejecutar pruebas Node: npm test
+4. Iniciar dashboard: npm start
+5. Abrir http://localhost:3000
+6. Validar el bloque inferior "Consulta de puertos" con usuario/clave del servidor de salto.
+7. Validar NAF desde el panel "Validador series" con una serie real.
+8. Abrir FOR HEL 7, FOR HEL 8 y FOR HEL 13 y probar el boton Descargar.

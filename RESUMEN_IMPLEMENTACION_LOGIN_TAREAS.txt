@@ -1,0 +1,130 @@
+RESUMEN DE IMPLEMENTACION - LOGIN Y TAREAS POR USUARIO
+
+Fecha: 2026-05-26
+Proyecto: Dashboard_HD
+
+1. Pantalla de inicio de sesion
+
+- Se agrego la pagina login.html.
+- La pantalla pide solamente el usuario Telcos por el momento.
+- El usuario se guarda en localStorage con la clave skynetSessionUser.
+- Tambien se mantiene compatibilidad con la clave anterior skynetUsuario.
+- Si el dashboard se abre sin usuario de sesion, redirige a login.html.
+
+Archivos principales:
+- login.html
+- js/login.js
+- css/style.css
+- js/app.js
+
+2. Usuario de sesion para las APIs
+
+- El dashboard ya no depende solamente del usuario escrito manualmente en el campo de busqueda.
+- El usuario que inicia sesion se envia en headers:
+  - X-Session-User
+  - X-Skynet-User
+- En backend, ese usuario de sesion tiene prioridad sobre req.body.usuario y req.query.usuario.
+- Si entra jcedeno, las consultas y acciones se ejecutan como jcedeno.
+- Si entra mlomas, las consultas y acciones se ejecutan como mlomas.
+- Se mantuvieron los parametros antiguos como fallback para no romper el flujo actual.
+
+Archivos principales:
+- services/userApiProfiles.service.js
+- services/usuarioSeguro.service.js
+- controllers/tareas.controller.js
+- controllers/preinformes.controller.js
+- controllers/tareasAutomaticas.controller.js
+- js/app.js
+- js/components/adminSpecialTasks.js
+
+3. Limite de tareas ampliado
+
+- El limite por defecto paso de 50/25 a 100 tareas.
+- El selector del dashboard ahora deja seleccionado 100 tareas por defecto.
+- Se conserva la opcion de 50 y 200 tareas.
+- La normalizacion del backend sigue protegiendo el maximo en 200 tareas.
+
+Archivos principales:
+- index.html
+- js/app.js
+- services/tareasApi.service.js
+- .env
+- .env.example
+- docs/API_TAREAS_PENDIENTE.md
+
+4. Tareas mas actuales al principio
+
+- Se agrego ordenamiento de tareas en backend.
+- El orden usa la fecha mas reciente entre:
+  - fechaHoraEjecucion
+  - fechaHoraCreacion
+- Si una tarea no tiene fecha valida, se mantiene al final sin romper el orden original relativo.
+
+Archivo principal:
+- services/tareasApi.service.js
+
+5. Configuracion por usuario en .env
+
+- Se agrego soporte para permitir varios usuarios:
+  TASKS_ALLOWED_USERS=jcedeno,mlomas
+
+- Se agregaron variables opcionales por usuario para la API de tareas:
+  TASKS_API_USER_JCEDENO_BASE_URL=
+  TASKS_API_USER_JCEDENO_TOKEN=
+  TASKS_API_USER_JCEDENO_EMPRESA_ID=
+  TASKS_API_USER_JCEDENO_LIMIT_VALUES=100
+
+  TASKS_API_USER_MLOMAS_BASE_URL=
+  TASKS_API_USER_MLOMAS_TOKEN=
+  TASKS_API_USER_MLOMAS_EMPRESA_ID=
+  TASKS_API_USER_MLOMAS_LIMIT_VALUES=100
+
+- Se agregaron variables opcionales por usuario para tareas CERT / repair:
+  REPAIR_API_USER_JCEDENO_BASE_URL=
+  REPAIR_API_USER_JCEDENO_TOKEN=
+  REPAIR_API_USER_JCEDENO_PATH=/tareas
+  REPAIR_API_USER_JCEDENO_LOGIN_USUARIO=jcedeno
+
+  REPAIR_API_USER_MLOMAS_BASE_URL=
+  REPAIR_API_USER_MLOMAS_TOKEN=
+  REPAIR_API_USER_MLOMAS_PATH=/tareas
+  REPAIR_API_USER_MLOMAS_LOGIN_USUARIO=mlomas
+
+Notas:
+- Si no se configura una variable especifica por usuario, el sistema usa la configuracion general actual.
+- Para agregar otro usuario, se agrega a TASKS_ALLOWED_USERS y se crean variables con el mismo patron.
+- Ejemplo para usuario nusuario:
+  TASKS_API_USER_NUSUARIO_TOKEN=
+  REPAIR_API_USER_NUSUARIO_LOGIN_USUARIO=nusuario
+
+6. Formularios FOR HEL
+
+- Los formularios conectados a tareas tambien respetan el usuario de sesion.
+- Si una URL antigua trae usuario en query string, la sesion local tiene prioridad.
+
+Archivos principales:
+- helpdesk_final_mejorado.html
+- for_hel_13.html
+- for_hel_optico.html
+
+7. Validacion realizada
+
+- Se ejecuto:
+  npm.cmd test
+
+- Resultado:
+  48 pruebas pasaron correctamente.
+
+- Tambien se valido que:
+  - login.html responde en el servidor local.
+  - index.html carga con el selector en 100 tareas.
+  - /healthz responde OK.
+
+8. URL local usada para probar
+
+- Login:
+  http://localhost:3000/login.html
+
+- Dashboard:
+  http://localhost:3000/
+

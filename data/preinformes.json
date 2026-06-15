@@ -1,0 +1,493 @@
+[
+  {
+    "id": 1778071643381,
+    "tareaId": "156259906",
+    "usuario": "jcedeno",
+    "tipoFormulario": "FOR_HEL_08",
+    "estado": "GUARDADO",
+    "datos": {
+      "fecha": "2026-05-06",
+      "hora-ingreso": "07:46",
+      "nombre": "",
+      "marca": "",
+      "area": "",
+      "modelo": "",
+      "departamento": "",
+      "serie": "",
+      "tarea": "156259906",
+      "ciudad": "",
+      "detalle": "Por favor su ayuda con la evaluación del computador Hp modelo 450 G9 , serie 1451683CBB asignado a Jorge Cedeño por devolución a bodega ",
+      "trabajo": "",
+      "partes": "",
+      "informacion": "",
+      "respaldo": "SI",
+      "borrado": "SI",
+      "destruccion": "SI",
+      "garantia": "SI",
+      "observaciones": "",
+      "fecha-egreso": "",
+      "responsable": "",
+      "hardware": [
+        {
+          "nombre": "Desktop",
+          "checked": false
+        },
+        {
+          "nombre": "Laptop",
+          "checked": false
+        },
+        {
+          "nombre": "Impresora",
+          "checked": false
+        },
+        {
+          "nombre": "Tablet/Celular",
+          "checked": false
+        },
+        {
+          "nombre": "Mouse USB",
+          "checked": false
+        },
+        {
+          "nombre": "Teclado USB",
+          "checked": false
+        },
+        {
+          "nombre": "Monitor",
+          "checked": false
+        },
+        {
+          "nombre": "Adaptador AC/DC",
+          "checked": false
+        },
+        {
+          "nombre": "Otros",
+          "checked": false
+        }
+      ],
+      "evaluacion": [
+        {
+          "parte": "",
+          "estado": "",
+          "novedades": ""
+        }
+      ]
+    },
+    "observacion": "",
+    "guardadoEn": "2026-05-06T12:48:01.448Z",
+    "cerradoEn": "2026-05-06T12:48:00.430Z",
+    "creadoEn": "2026-05-06T12:47:23.381Z",
+    "actualizadoEn": "2026-05-06T12:48:01.448Z"
+  },
+  {
+    "id": 1778091776691,
+    "tareaId": "154493538",
+    "usuario": "erayo",
+    "tipoFormulario": "FOR_HEL_08",
+    "estado": "PAUSADO",
+    "datos": {
+      "fecha": "2026-05-06",
+      "hora-ingreso": "13:22",
+      "nombre": "CESAR MOISES TOCTAGUANO PINZON",
+      "marca": "FIBER",
+      "area": "",
+      "modelo": "CORTADORA CLEAVER FC-6S",
+      "departamento": "BODEGA",
+      "serie": "SSE188636",
+      "tarea": "154493538",
+      "ciudad": "",
+      "detalle": "Estimado, Ingeniero Marcelo su gentil ayuda con la revisión de la CORTADORA FIBER CLEAVER FC-6S\nUSUARIO:  CESAR MOISES TOCTAGUANO PINZON\nSERIE: SSE188636\nDEPARTAMENTO: BODEGA",
+      "trabajo": "",
+      "partes": "",
+      "informacion": "",
+      "respaldo": "",
+      "borrado": "",
+      "destruccion": "",
+      "garantia": "",
+      "observaciones": "",
+      "fecha-egreso": "",
+      "responsable": "",
+      "hardware": [
+        {
+          "nombre": "Desktop",
+          "checked": false
+        },
+        {
+          "nombre": "Laptop",
+          "checked": false
+        },
+        {
+          "nombre": "Impresora",
+          "checked": false
+        },
+        {
+          "nombre": "Tablet/Celular",
+          "checked": false
+        },
+        {
+          "nombre": "Mouse USB",
+          "checked": false
+        },
+        {
+          "nombre": "Teclado USB",
+          "checked": false
+        },
+        {
+          "nombre": "Monitor",
+          "checked": false
+        },
+        {
+          "nombre": "Adaptador AC/DC",
+          "checked": false
+        },
+        {
+          "nombre": "Otros",
+          "checked": false
+        }
+      ],
+      "evaluacion": [
+        {
+          "parte": "",
+          "estado": "",
+          "novedades": ""
+        }
+      ]
+    },
+    "observacion": "",
+    "guardadoEn": "2026-05-06T18:22:58.786Z",
+    "pausadoEn": "2026-05-06T18:22:58.786Z",
+    "cerradoEn": "2026-05-06T18:22:56.690Z",
+    "creadoEn": "2026-05-06T18:22:56.690Z",
+    "actualizadoEn": "2026-05-06T18:22:58.786Z"
+  },
+  {
+    "id": 1778095747262,
+    "tareaId": "156297953",
+    "usuario": "jcedeno",
+    "tipoFormulario": "FOR_HEL_08",
+    "estado": "CERRADO",
+    "datos": {
+      "fecha": "2026-05-06",
+      "hora-ingreso": "14:25",
+      "nombre": "SAMSUNG",
+      "marca": "SAMSUNG",
+      "area": "",
+      "modelo": "Galaxy Tab A9, ",
+      "departamento": "helpdesk, area: tecnica. Gracias.",
+      "serie": "R83X208RLZM",
+      "tarea": "156297953",
+      "ciudad": "",
+      "detalle": "Estimado helpdesk, su ayuda con la reparación de mi tablet, que no se prende. Los datos son: nombre jorge cedeño, imei: 35248384646879, serie: R83X208RLZM, modelo: Galaxy Tab A9, telefono: 1234567956, Departamento: helpdesk, area: tecnica. Gracias.",
+      "trabajo": "Se inicializo ",
+      "partes": "Ninguna",
+      "informacion": "IMEI: 35248384646879, serie: R83X208RLZM, modelo: Galaxy Tab A9, telefono: 1234567956, Departamento: helpdesk, area: tecnica. Gracias.",
+      "respaldo": "NO",
+      "borrado": "NO",
+      "destruccion": "NO",
+      "garantia": "NO",
+      "observaciones": "Ninguna",
+      "fecha-egreso": "",
+      "responsable": "jcedeno",
+      "hardware": [
+        {
+          "nombre": "Desktop",
+          "checked": false
+        },
+        {
+          "nombre": "Laptop",
+          "checked": false
+        },
+        {
+          "nombre": "Impresora",
+          "checked": false
+        },
+        {
+          "nombre": "Tablet/Celular",
+          "checked": true
+        },
+        {
+          "nombre": "Mouse USB",
+          "checked": false
+        },
+        {
+          "nombre": "Teclado USB",
+          "checked": false
+        },
+        {
+          "nombre": "Monitor",
+          "checked": false
+        },
+        {
+          "nombre": "Adaptador AC/DC",
+          "checked": false
+        },
+        {
+          "nombre": "Otros",
+          "checked": false
+        }
+      ],
+      "evaluacion": [
+        {
+          "parte": "",
+          "estado": "",
+          "novedades": ""
+        }
+      ]
+    },
+    "observacion": "Ninguna",
+    "guardadoEn": "2026-05-06T19:29:17.662Z",
+    "cerradoEn": "2026-05-06T19:29:17.662Z",
+    "creadoEn": "2026-05-06T19:29:07.262Z",
+    "actualizadoEn": "2026-05-06T19:29:17.662Z"
+  },
+  {
+    "id": 1778527049791,
+    "tareaId": "155802152",
+    "usuario": "jslara",
+    "tipoFormulario": "FOR_HEL_07",
+    "estado": "GUARDADO",
+    "datos": {
+      "fields": {
+        "modelo": "",
+        "fecha": "2026-05-11",
+        "tipo-equipo": "OTDR",
+        "marca": "",
+        "hora": "14:17",
+        "usuario-asignado": "jslara",
+        "serie": "5CD1135XBZ Fecha:08-05-26 de INT-Santo Domingo",
+        "tarea": "155802152",
+        "resultado-general": "",
+        "revisado-por": "jslara",
+        "supervisado-por": "",
+        "patron-marca": "EXFO",
+        "patron-modelo": "",
+        "patron-serie": "",
+        "observaciones": "Estimado su ayuda con el envió de la Laptop ya que entra a mantenimiento preventivo la cual esta a cargo DUBER MOISES TUAREZ VARGAS\tdtuarez-lt HP HP440 G7\tSN:5CD1135XBZ Fecha:08-05-26 de INT-Santo Domingo"
+      },
+      "estadoEquipo": [
+        {
+          "nombre": "Sucio",
+          "checked": false
+        },
+        {
+          "nombre": "Golpeado",
+          "checked": false
+        },
+        {
+          "nombre": "Falta teclas",
+          "checked": false
+        },
+        {
+          "nombre": "Tapa de conectores",
+          "checked": false
+        },
+        {
+          "nombre": "Batería",
+          "checked": false
+        },
+        {
+          "nombre": "Cargador",
+          "checked": false
+        },
+        {
+          "nombre": "Cordón / tirante",
+          "checked": false
+        },
+        {
+          "nombre": "Lápiz",
+          "checked": false
+        },
+        {
+          "nombre": "Soporte",
+          "checked": false
+        },
+        {
+          "nombre": "Pantalla trizada",
+          "checked": false
+        },
+        {
+          "nombre": "Maletín",
+          "checked": false
+        },
+        {
+          "nombre": "Otros",
+          "checked": false
+        }
+      ],
+      "photos": [
+        {
+          "id": "foto-estado",
+          "nombre": "Foto del estado del equipo",
+          "src": ""
+        },
+        {
+          "id": "foto-ferula",
+          "nombre": "Foto férula después revisión",
+          "src": ""
+        },
+        {
+          "id": "foto-medicion",
+          "nombre": "Foto medición OTDR",
+          "src": ""
+        },
+        {
+          "id": "foto-pantalla",
+          "nombre": "Foto pantalla resultado",
+          "src": ""
+        }
+      ],
+      "otdr": [
+        {
+          "id": "1310-corte-1km",
+          "wavelength": "1310",
+          "key": "corte-1km",
+          "lectura1": "",
+          "resultado": ""
+        },
+        {
+          "id": "1310-perdida-1",
+          "wavelength": "1310",
+          "key": "perdida-1",
+          "lectura1": "",
+          "resultado": ""
+        },
+        {
+          "id": "1310-ate-1",
+          "wavelength": "1310",
+          "key": "ate-1",
+          "lectura1": "",
+          "resultado": ""
+        },
+        {
+          "id": "1310-corte-25km",
+          "wavelength": "1310",
+          "key": "corte-25km",
+          "lectura1": "",
+          "resultado": ""
+        },
+        {
+          "id": "1310-perdida-25",
+          "wavelength": "1310",
+          "key": "perdida-25",
+          "lectura1": "",
+          "resultado": ""
+        },
+        {
+          "id": "1310-ate-25",
+          "wavelength": "1310",
+          "key": "ate-25",
+          "lectura1": "",
+          "resultado": ""
+        },
+        {
+          "id": "1310-corte-50km",
+          "wavelength": "1310",
+          "key": "corte-50km",
+          "lectura1": "",
+          "resultado": ""
+        },
+        {
+          "id": "1310-perdida-50",
+          "wavelength": "1310",
+          "key": "perdida-50",
+          "lectura1": "",
+          "resultado": ""
+        },
+        {
+          "id": "1310-ate-50",
+          "wavelength": "1310",
+          "key": "ate-50",
+          "lectura1": "",
+          "resultado": ""
+        },
+        {
+          "id": "1550-corte-1km",
+          "wavelength": "1550",
+          "key": "corte-1km",
+          "lectura1": "",
+          "resultado": ""
+        },
+        {
+          "id": "1550-perdida-1",
+          "wavelength": "1550",
+          "key": "perdida-1",
+          "lectura1": "",
+          "resultado": ""
+        },
+        {
+          "id": "1550-ate-1",
+          "wavelength": "1550",
+          "key": "ate-1",
+          "lectura1": "",
+          "resultado": ""
+        },
+        {
+          "id": "1550-corte-25km",
+          "wavelength": "1550",
+          "key": "corte-25km",
+          "lectura1": "",
+          "resultado": ""
+        },
+        {
+          "id": "1550-perdida-25",
+          "wavelength": "1550",
+          "key": "perdida-25",
+          "lectura1": "",
+          "resultado": ""
+        },
+        {
+          "id": "1550-ate-25",
+          "wavelength": "1550",
+          "key": "ate-25",
+          "lectura1": "",
+          "resultado": ""
+        },
+        {
+          "id": "1550-corte-50km",
+          "wavelength": "1550",
+          "key": "corte-50km",
+          "lectura1": "",
+          "resultado": ""
+        },
+        {
+          "id": "1550-perdida-50",
+          "wavelength": "1550",
+          "key": "perdida-50",
+          "lectura1": "",
+          "resultado": ""
+        },
+        {
+          "id": "1550-ate-50",
+          "wavelength": "1550",
+          "key": "ate-50",
+          "lectura1": "",
+          "resultado": ""
+        }
+      ],
+      "potencia": [
+        {
+          "key": "sin-modulo",
+          "lecturas": {
+            "1310": "",
+            "1490": "",
+            "1550": ""
+          },
+          "resultado": ""
+        },
+        {
+          "key": "con-1-modulo",
+          "lecturas": {
+            "1310": "",
+            "1490": "",
+            "1550": ""
+          },
+          "resultado": ""
+        }
+      ]
+    },
+    "observacion": "Estimado su ayuda con el envió de la Laptop ya que entra a mantenimiento preventivo la cual esta a cargo DUBER MOISES TUAREZ VARGAS\tdtuarez-lt HP HP440 G7\tSN:5CD1135XBZ Fecha:08-05-26 de INT-Santo Domingo",
+    "guardadoEn": "2026-05-11T19:17:34.252Z",
+    "creadoEn": "2026-05-11T19:17:29.790Z",
+    "actualizadoEn": "2026-05-11T19:17:34.252Z"
+  }
+]

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>FOR HEL 08 - Informe de evaluacion de equipos</title>
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #ffffff;
+    color: #111827;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+}
+
+.report-page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 13mm 12mm;
+    background: #ffffff;
+}
+
+.report-header {
+    display: grid;
+    grid-template-columns: 28mm 1fr 37mm;
+    border: 1px solid #111827;
+    min-height: 22mm;
+}
+
+.logo-box,
+.code-box {
+    display: grid;
+    place-items: center;
+    padding: 5px;
+    border-right: 1px solid #111827;
+    text-align: center;
+    font-weight: 700;
+}
+
+.code-box {
+    border-right: 0;
+    border-left: 1px solid #111827;
+    font-size: 10px;
+}
+
+.title-box {
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 6px;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.meta-grid,
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-left: 1px solid #111827;
+    border-top: 1px solid #111827;
+}
+
+.info-grid {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.cell {
+    min-height: 24px;
+    border-right: 1px solid #111827;
+    border-bottom: 1px solid #111827;
+    padding: 5px;
+}
+
+.cell strong {
+    display: block;
+    margin-bottom: 3px;
+    font-size: 9px;
+    text-transform: uppercase;
+}
+
+.section-title {
+    margin-top: 8px;
+    padding: 5px;
+    background: #111827;
+    color: #ffffff;
+    font-weight: 700;
+    text-align: center;
+    border: 1px solid #111827;
+}
+
+.block {
+    min-height: 34px;
+    border: 1px solid #111827;
+    border-top: 0;
+    padding: 6px;
+    white-space: pre-wrap;
+}
+
+.hardware-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px 10px;
+    border: 1px solid #111827;
+    border-top: 0;
+    padding: 6px;
+}
+
+.hardware-item::before {
+    content: "☐ ";
+}
+
+.hardware-item.checked::before {
+    content: "☑ ";
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    border: 1px solid #111827;
+    padding: 5px;
+    vertical-align: top;
+}
+
+th {
+    background: #111827;
+    color: #ffffff;
+    font-size: 10px;
+}
+
+.signature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12mm;
+    margin-top: 18mm;
+}
+
+.photo-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    border: 1px solid #111827;
+    border-top: 0;
+    padding: 6px;
+}
+
+.photo-list figure {
+    margin: 0;
+    display: grid;
+    gap: 4px;
+}
+
+.photo-list img {
+    width: 100%;
+    height: 54mm;
+    object-fit: contain;
+    border: 1px solid #111827;
+}
+
+.photo-list figcaption {
+    text-align: center;
+    font-weight: 700;
+}
+
+.signature {
+    border-top: 1px solid #111827;
+    text-align: center;
+    padding-top: 4px;
+    min-height: 18mm;
+}
+
+@page {
+    size: A4;
+    margin: 0;
+}
+</style>
+</head>
+<body>
+<main class="report-page">
+    <header class="report-header">
+        <div class="logo-box">HELP DESK</div>
+        <div class="title-box">FOR_HEL_08_INFORME_DE_EVALUACION_DE_EQUIPOS_VER_4_27_08_24</div>
+        <div class="code-box">CODIGO: FOR HEL 08<br>VER: 4<br>27-08-24</div>
+    </header>
+
+    <section class="meta-grid">
+        <div class="cell"><strong>Fecha</strong><span data-field="fecha"></span></div>
+        <div class="cell"><strong>Hora de ingreso</strong><span data-field="hora-ingreso"></span></div>
+        <div class="cell"><strong>Tarea</strong><span data-field="tarea"></span></div>
+        <div class="cell"><strong>Ciudad</strong><span data-field="ciudad"></span></div>
+    </section>
+
+    <section class="info-grid">
+        <div class="cell"><strong>Nombre</strong><span data-field="nombre"></span></div>
+        <div class="cell"><strong>Marca</strong><span data-field="marca"></span></div>
+        <div class="cell"><strong>Area</strong><span data-field="area"></span></div>
+        <div class="cell"><strong>Modelo</strong><span data-field="modelo"></span></div>
+        <div class="cell"><strong>Departamento</strong><span data-field="departamento"></span></div>
+        <div class="cell"><strong>Serie</strong><span data-field="serie"></span></div>
+    </section>
+
+    <div class="section-title">Tipo de problema (Hardware)</div>
+    <section class="hardware-list" data-hardware-list>
+        <span class="hardware-item" data-hardware="Desktop">Desktop</span>
+        <span class="hardware-item" data-hardware="Laptop">Laptop</span>
+        <span class="hardware-item" data-hardware="Impresora">Impresora</span>
+        <span class="hardware-item" data-hardware="Tablet/Celular">Tablet/Celular</span>
+        <span class="hardware-item" data-hardware="Mouse USB">Mouse USB</span>
+        <span class="hardware-item" data-hardware="Teclado USB">Teclado USB</span>
+        <span class="hardware-item" data-hardware="Monitor">Monitor</span>
+        <span class="hardware-item" data-hardware="Adaptador AC/DC">Adaptador AC/DC</span>
+        <span class="hardware-item" data-hardware="Otros">Otros</span>
+    </section>
+
+    <div class="section-title">Detalle del requerimiento</div>
+    <section class="block" data-field="detalle"></section>
+
+    <div class="section-title">Trabajo realizado</div>
+    <section class="block" data-field="trabajo"></section>
+
+    <div class="section-title">Partes empleadas</div>
+    <section class="block" data-field="partes"></section>
+
+    <div class="section-title">Informacion alojada en el equipo</div>
+    <section class="block" data-field="informacion"></section>
+
+    <section class="meta-grid">
+        <div class="cell"><strong>Respaldo</strong><span data-field="respaldo"></span></div>
+        <div class="cell"><strong>Borrado</strong><span data-field="borrado"></span></div>
+        <div class="cell"><strong>Destruccion fisica</strong><span data-field="destruccion"></span></div>
+        <div class="cell"><strong>Garantia</strong><span data-field="garantia"></span></div>
+    </section>
+
+    <div class="section-title">Observaciones</div>
+    <section class="block" data-field="observaciones"></section>
+
+    <div class="section-title">Fotos del equipo</div>
+    <section class="photo-list" data-photo-list>
+        <p>Sin fotos cargadas.</p>
+    </section>
+
+    <div class="section-title">Evaluacion del equipo</div>
+    <table>
+        <thead>
+            <tr>
+                <th>Parte</th>
+                <th>Estado</th>
+                <th>Novedades</th>
+            </tr>
+        </thead>
+        <tbody data-evaluation-body>
+            <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+        </tbody>
+    </table>
+
+    <section class="meta-grid">
+        <div class="cell"><strong>Fecha de egreso</strong><span data-field="fecha-egreso"></span></div>
+        <div class="cell"><strong>Responsable</strong><span data-field="responsable"></span></div>
+        <div class="cell"><strong></strong></div>
+        <div class="cell"><strong></strong></div>
+    </section>
+
+    <section class="signature-grid">
+        <div class="signature">Responsable Help Desk</div>
+        <div class="signature">Usuario / Entrega</div>
+    </section>
+</main>
+</body>
+</html>

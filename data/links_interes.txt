@@ -1,0 +1,7 @@
+# Links de interés de SKYNET
+# Formato recomendado:
+# Nombre visible | URL | Categoría opcional
+#
+# Ejemplos:
+# Telcos | https://telcos.example.com | Operación
+# Correo corporativo | https://correo.example.com | Soporte

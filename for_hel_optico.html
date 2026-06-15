@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOR HEL 07/13 | Informe óptico</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    padding: 28px;
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    color: #111827;
+}
+.container {
+    width: min(1120px, 100%);
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+    padding: 20px;
+}
+.topbar,
+.action-row,
+.preview-head,
+.preview-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.back-link,
+.action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 0 13px;
+    border: 0;
+    border-radius: 8px;
+    background: #102a1f;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+.header-title {
+    margin: 14px 0 4px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 700;
+}
+.header-sub {
+    text-align: center;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+.workflow-status {
+    margin: 0 0 14px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 12px;
+}
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px 12px;
+}
+.grid.two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 12px;
+    font-weight: 700;
+}
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 7px 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    background: #ffffff;
+    font: inherit;
+    font-size: 13px;
+}
+input[readonly] {
+    background: #f8fafc;
+}
+textarea {
+    min-height: 58px;
+    resize: vertical;
+}
+.section {
+    margin-top: 16px;
+}
+.section-title {
+    margin: 0 0 8px;
+    padding: 7px;
+    background: #111827;
+    color: #ffffff;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+}
+.checks {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px 14px;
+}
+.checks label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-weight: 400;
+}
+.checks input {
+    width: auto;
+}
+.photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+.photo-card {
+    display: grid;
+    gap: 8px;
+    padding: 10px;
+    border: 1px solid #dbe6df;
+    border-radius: 8px;
+    background: #f8fbf9;
+}
+.photo-card img {
+    width: 100%;
+    min-height: 200px;
+    max-height: 280px;
+    object-fit: contain;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 12px;
+}
+th,
+td {
+    border: 1px solid #111827;
+    padding: 6px;
+    vertical-align: middle;
+}
+th {
+    background: #111827;
+    color: #ffffff;
+}
+td input {
+    min-width: 90px;
+}
+.result {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 72px;
+    min-height: 28px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    color: #334155;
+    font-weight: 700;
+}
+.result.pass {
+    background: #dcfce7;
+    color: #166534;
+}
+.result.fail {
+    background: #fee2e2;
+    color: #991b1b;
+}
+.overall {
+    margin-top: 10px;
+    font-weight: 700;
+}
+.preview-overlay {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    overflow: auto;
+    padding: 24px;
+    background: rgba(15, 23, 42, 0.62);
+    z-index: 20;
+}
+.preview-overlay.open {
+    display: flex;
+}
+.preview-panel {
+    width: min(980px, 100%);
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 18px;
+}
+.preview-content {
+    width: 100%;
+    min-height: 78vh;
+    border: 1px solid #cbd5e1;
+}
+@media (max-width: 760px) {
+    body { padding: 14px; }
+    .grid,
+    .grid.two,
+    .checks,
+    .photos { grid-template-columns: 1fr; }
+}
+@media print {
+    body { background: #ffffff; padding: 0; }
+    .container { box-shadow: none; width: 100%; }
+    .topbar,
+    .action-row,
+    .preview-overlay { display: none; }
+}
+</style>
+</head>
+<body>
+<main class="container">
+<div class="topbar">
+<a class="back-link" href="index.html">Volver al dashboard</a>
+<div class="topbar">
+<button class="action-btn" type="button" onclick="previsualizar()">Previsualizar</button>
+<button class="action-btn" type="button" onclick="descargar()">Descargar</button>
+<button class="action-btn" type="button" onclick="guardar(false)">Guardar</button>
+</div>
+</div>
+
+<h1 id="formTitle" class="header-title">Informe de resultados de la verificación de parámetros de equipos de medición óptica</h1>
+<div id="formSub" class="header-sub">Código: FOR HEL 07 | Versión: 3 (11-08-21)</div>
+<p id="workflowStatus" class="workflow-status">Esperando datos de tarea.</p>
+
+<form>
+<section class="grid">
+<div><label for="modelo">Modelo</label><input id="modelo" data-field="modelo" type="text"></div>
+<div><label for="fecha">Fecha</label><input id="fecha" data-field="fecha" type="date"></div>
+<div><label for="tipo-equipo">Tipo</label><select id="tipo-equipo" data-field="tipo-equipo"><option value="OTDR">OTDR</option><option value="POWER_METER">Power Meter</option></select></div>
+<div><label for="marca">Marca</label><input id="marca" data-field="marca" type="text"></div>
+<div><label for="hora">Hora</label><input id="hora" data-field="hora" type="time"></div>
+<div><label for="usuario-asignado">Usuario asignado</label><input id="usuario-asignado" data-field="usuario-asignado" type="text"></div>
+<div><label for="serie">Serie</label><input id="serie" data-field="serie" type="text"></div>
+<div><label for="tarea">Tarea</label><input id="tarea" data-field="tarea" type="text"></div>
+<div><label for="resultado-general">Resultado general</label><input id="resultado-general" data-field="resultado-general" type="text" readonly></div>
+</section>
+
+<section class="section grid two">
+<div><label for="revisado-por">Revisado por</label><input id="revisado-por" data-field="revisado-por" type="text"></div>
+<div><label for="supervisado-por">Supervisado por</label><input id="supervisado-por" data-field="supervisado-por" type="text"></div>
+</section>
+
+<section class="section">
+<h2 class="section-title">Estado del equipo</h2>
+<div class="checks" id="estadoEquipo">
+<label><input type="checkbox" value="Sucio"> Sucio</label>
+<label><input type="checkbox" value="Golpeado"> Golpeado</label>
+<label><input type="checkbox" value="Falta teclas"> Falta teclas #</label>
+<label><input type="checkbox" value="Tapa de conectores"> Tapa de conectores</label>
+<label><input type="checkbox" value="Batería"> Batería</label>
+<label><input type="checkbox" value="Cargador"> Cargador</label>
+<label><input type="checkbox" value="Cordón / tirante"> Cordón / tirante</label>
+<label><input type="checkbox" value="Lápiz"> Lápiz</label>
+<label><input type="checkbox" value="Soporte"> Soporte</label>
+<label><input type="checkbox" value="Pantalla trizada"> Pantalla trizada</label>
+<label><input type="checkbox" value="Maletín"> Maletín</label>
+<label><input type="checkbox" value="Otros"> Otros</label>
+</div>
+</section>
+
+<section class="section grid">
+<div><label for="patron-marca">Patrón marca</label><input id="patron-marca" data-field="patron-marca" type="text" value="EXFO"></div>
+<div><label for="patron-modelo">Patrón modelo</label><input id="patron-modelo" data-field="patron-modelo" type="text"></div>
+<div><label for="patron-serie">Patrón serie</label><input id="patron-serie" data-field="patron-serie" type="text"></div>
+</section>
+
+<section class="section">
+<h2 class="section-title">Fotos</h2>
+<div id="photoGrid" class="photos"></div>
+</section>
+
+<section class="section" data-section-mode="OTDR">
+<h2 class="section-title">Medición OTDR 1310 [nm]</h2>
+<table>
+<thead><tr><th>Descripción</th><th>Error máximo</th><th>Patrón</th><th>Lectura 1</th><th>Resultado</th></tr></thead>
+<tbody id="otdr1310Body"></tbody>
+</table>
+</section>
+
+<section class="section" data-section-mode="OTDR">
+<h2 class="section-title">Medición OTDR 1550 [nm]</h2>
+<table>
+<thead><tr><th>Descripción</th><th>Error máximo</th><th>Patrón</th><th>Lectura 1</th><th>Resultado</th></tr></thead>
+<tbody id="otdr1550Body"></tbody>
+</table>
+</section>
+
+<section class="section">
+<h2 class="section-title">Lecturas de potencia (dBm)</h2>
+<table>
+<thead><tr><th>Atenuación</th><th>Patrón 1310</th><th>Patrón 1490</th><th>Patrón 1550</th><th>Lectura 1310</th><th>Lectura 1490</th><th>Lectura 1550</th><th>Resultado</th></tr></thead>
+<tbody id="powerBody"></tbody>
+</table>
+<p class="overall" id="overallMessage">Resultado pendiente.</p>
+</section>
+
+<section class="section">
+<label for="observaciones">Observaciones</label>
+<textarea id="observaciones" data-field="observaciones"></textarea>
+</section>
+
+<div class="action-row section">
+<button class="action-btn" type="button" onclick="previsualizar()">Previsualizar</button>
+<button class="action-btn" type="button" onclick="descargar()">Descargar</button>
+<button class="action-btn" type="button" onclick="guardar(false)">Guardar</button>
+<button class="action-btn" type="button" onclick="guardar(true)">Guardar y salir</button>
+</div>
+</form>
+</main>
+
+<div id="previewOverlay" class="preview-overlay" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+<section class="preview-panel">
+<div class="preview-head">
+<h2 id="previewTitle">Previsualización</h2>
+<button class="action-btn" type="button" onclick="cerrarPrevisualizacion()">Cerrar</button>
+</div>
+<iframe id="previewFrame" class="preview-content" title="Previsualización del informe"></iframe>
+<div class="preview-actions section">
+<button class="action-btn" type="button" onclick="imprimirPrevisualizacion()">Imprimir o guardar PDF</button>
+<button class="action-btn" type="button" onclick="cerrarPrevisualizacion()">Seguir editando</button>
+</div>
+</section>
+</div>
+
+<script>
+const API = window.API || (window.location.origin + "/api");
+const params = new URLSearchParams(window.location.search);
+const FORM_TYPE = params.get("formulario") || "FOR_HEL_07";
+const FIELD_IDS = [
+    "modelo",
+    "fecha",
+    "tipo-equipo",
+    "marca",
+    "hora",
+    "usuario-asignado",
+    "serie",
+    "tarea",
+    "resultado-general",
+    "revisado-por",
+    "supervisado-por",
+    "patron-marca",
+    "patron-modelo",
+    "patron-serie",
+    "observaciones"
+];
+const PHOTO_DEFS = [
+    { id: "foto-estado", nombre: "Foto del estado del equipo", power: true },
+    { id: "foto-ferula", nombre: "Foto férula después revisión", power: true },
+    { id: "foto-medicion", nombre: "Foto medición OTDR", power: false },
+    { id: "foto-pantalla", nombre: "Foto pantalla resultado", power: false }
+];
+const OTDR_1310 = [
+    { key: "corte-1km", desc: "Corte de Tramo 1 KM", error: 2, unit: "m", pattern: 1.0239 },
+    { key: "perdida-1", desc: "Pérdida Total Tramo 1", error: 0.1, unit: "dB", pattern: 0.329 },
+    { key: "ate-1", desc: "Ate/Km Tramo 1", error: 0.1, unit: "dB", pattern: 0.321 },
+    { key: "corte-25km", desc: "Corte de Tramo 25 KM", error: 4, unit: "m", pattern: 5.0931 },
+    { key: "perdida-25", desc: "Pérdida Total Tramo 25 KM", error: 0.25, unit: "dB", pattern: 1.669 },
+    { key: "ate-25", desc: "Ate/Km Tramo 25 KM", error: 0.1, unit: "dB", pattern: 0.328 },
+    { key: "corte-50km", desc: "Corte de Tramo 50 KM", error: 8, unit: "m", pattern: 10.0882 },
+    { key: "perdida-50", desc: "Pérdida Total Tramo 50 KM", error: 0.5, unit: "dB", pattern: 3.289 },
+    { key: "ate-50", desc: "Ate/Km Tramo 50 KM", error: 0.1, unit: "dB", pattern: 0.326 }
+];
+const OTDR_1550 = [
+    { key: "corte-1km", desc: "Corte de Tramo 1 KM", error: 2, unit: "m", pattern: 1.0237 },
+    { key: "perdida-1", desc: "Pérdida Total Tramo 1", error: 0.1, unit: "dB", pattern: 0.189 },
+    { key: "ate-1", desc: "Ate/Km Tramo 1", error: 0.1, unit: "dB", pattern: 0.185 },
+    { key: "corte-25km", desc: "Corte de Tramo 25 KM", error: 4, unit: "m", pattern: 5.0919 },
+    { key: "perdida-25", desc: "Pérdida Total Tramo 25 KM", error: 0.25, unit: "dB", pattern: 0.935 },
+    { key: "ate-25", desc: "Ate/Km Tramo 25 KM", error: 0.1, unit: "dB", pattern: 0.184 },
+    { key: "corte-50km", desc: "Corte de Tramo 50 KM", error: 8, unit: "m", pattern: 10.0849 },
+    { key: "perdida-50", desc: "Pérdida Total Tramo 50 KM", error: 0.5, unit: "dB", pattern: 1.832 },
+    { key: "ate-50", desc: "Ate/Km Tramo 50 KM", error: 0.1, unit: "dB", pattern: 0.182 }
+];
+const POWER_ROWS = [
+    { key: "sin-modulo", desc: "Sin Módulo", max: 0.5, pattern: { "1310": 0, "1490": 0, "1550": 0 } },
+    { key: "con-1-modulo", desc: "Con 1 Módulo", max: 0.5, pattern: { "1310": 0, "1490": 0, "1550": 0 } }
+];
+
+const SESSION_TOKEN_KEY = "skynetSessionToken";
+let currentTareaId = params.get("tareaId") || "";
+let currentUsuario = localStorage.getItem("skynetSessionUser") || params.get("usuario") || localStorage.getItem("skynetUsuario") || "";
+
+function getSessionToken() {
+    return (localStorage.getItem(SESSION_TOKEN_KEY) || "").trim();
+}
+
+function getSessionHeaders(extra) {
+    const token = getSessionToken();
+    return {
+        ...(extra || {}),
+        ...(token ? { Authorization: "Bearer " + token } : {}),
+        ...(currentUsuario ? { "X-Session-User": currentUsuario, "X-Skynet-User": currentUsuario } : {})
+    };
+}
+
+function escapeHtml(value) {
+    return String(value || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+function normalizeText(value) {
+    return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
+function parseNumber(value) {
+    const normalized = String(value || "").replace(",", ".").trim();
+    if (!normalized) {
+        return null;
+    }
+    const number = Number(normalized);
+    return Number.isFinite(number) ? number : null;
+}
+
+function formatNumber(value) {
+    return String(value).replace(".", ",");
+}
+
+function todayDate() {
+    const now = new Date();
+    return now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+}
+
+function currentTime() {
+    const now = new Date();
+    return String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+}
+
+function setWorkflowStatus(message, isError) {
+    const status = document.getElementById("workflowStatus");
+    status.textContent = message;
+    status.style.background = isError ? "#fef2f2" : "#eff6ff";
+    status.style.color = isError ? "#991b1b" : "#1d4ed8";
+}
+
+function setField(id, value, force) {
+    const field = document.getElementById(id);
+    if (field && (force || !field.value) && value !== undefined && value !== null && value !== "") {
+        field.value = value;
+    }
+}
+
+function buildPhotoGrid() {
+    const grid = document.getElementById("photoGrid");
+    grid.innerHTML = PHOTO_DEFS.map((photo) => (
+        '<div class="photo-card" data-photo-card="' + photo.id + '" data-power="' + photo.power + '">' +
+        '<label for="' + photo.id + '">' + escapeHtml(photo.nombre) + '</label>' +
+        '<input id="' + photo.id + '" type="file" accept="image/*">' +
+        '<img data-photo-preview="' + photo.id + '" data-photo-name="' + escapeHtml(photo.nombre) + '" alt="Sin foto cargada">' +
+        '</div>'
+    )).join("");
+}
+
+function readFileAsDataUrl(file) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error("No se pudo cargar la foto."));
+        reader.readAsDataURL(file);
+    });
+}
+
+function bindPhotoInputs() {
+    PHOTO_DEFS.forEach((photo) => {
+        const input = document.getElementById(photo.id);
+        const preview = document.querySelector('[data-photo-preview="' + photo.id + '"]');
+        if (!input || !preview) {
+            return;
+        }
+        input.addEventListener("change", async () => {
+            const file = input.files && input.files[0];
+            if (!file) {
+                return;
+            }
+            try {
+                preview.src = await readFileAsDataUrl(file);
+                preview.alt = photo.nombre;
+            } catch (error) {
+                setWorkflowStatus(error.message, true);
+            }
+        });
+    });
+}
+
+function buildOtdrRows(tbodyId, wavelength, rows) {
+    const tbody = document.getElementById(tbodyId);
+    tbody.innerHTML = rows.map((row) => (
+        '<tr data-otdr-row="' + wavelength + '-' + row.key + '" data-wavelength="' + wavelength + '" data-key="' + row.key + '" data-error="' + row.error + '" data-unit="' + row.unit + '" data-pattern="' + row.pattern + '">' +
+        '<td>' + escapeHtml(row.desc) + '</td>' +
+        '<td>' + escapeHtml(formatNumber(row.error) + " " + row.unit) + '</td>' +
+        '<td>' + escapeHtml(formatNumber(row.pattern)) + '</td>' +
+        '<td><input inputmode="decimal" data-otdr-reading="' + wavelength + '-' + row.key + '" aria-label="Lectura 1 ' + escapeHtml(row.desc) + '"></td>' +
+        '<td><span class="result" data-otdr-result="' + wavelength + '-' + row.key + '"></span></td>' +
+        '</tr>'
+    )).join("");
+}
+
+function buildPowerRows() {
+    const tbody = document.getElementById("powerBody");
+    tbody.innerHTML = POWER_ROWS.map((row) => (
+        '<tr data-power-row="' + row.key + '" data-max="' + row.max + '">' +
+        '<td>' + escapeHtml(row.desc) + '</td>' +
+        '<td><input readonly data-power-pattern="' + row.key + '-1310" value="' + row.pattern["1310"] + '"></td>' +
+        '<td><input readonly data-power-pattern="' + row.key + '-1490" value="' + row.pattern["1490"] + '"></td>' +
+        '<td><input readonly data-power-pattern="' + row.key + '-1550" value="' + row.pattern["1550"] + '"></td>' +
+        '<td><input inputmode="decimal" data-power-reading="' + row.key + '-1310"></td>' +
+        '<td><input inputmode="decimal" data-power-reading="' + row.key + '-1490"></td>' +
+        '<td><input inputmode="decimal" data-power-reading="' + row.key + '-1550"></td>' +
+        '<td><span class="result" data-power-result="' + row.key + '"></span></td>' +
+        '</tr>'
+    )).join("");
+}
+
+function setResult(element, value) {
+    if (!element) {
+        return;
+    }
+    element.textContent = value || "";
+    element.classList.toggle("pass", value === "PASA");
+    element.classList.toggle("fail", value === "NO PASA");
+}
+
+function evaluateOtdrRow(row) {
+    const id = row.dataset.otdrRow;
+    const reading = parseNumber(document.querySelector('[data-otdr-reading="' + id + '"]').value);
+    if (reading === null) {
+        return "";
+    }
+    const pattern = parseNumber(row.dataset.pattern);
+    const error = parseNumber(row.dataset.error);
+    const unit = row.dataset.unit;
+    const difference = Math.abs(reading - pattern);
+    const normalizedDifference = unit === "m" ? difference * 1000 : difference;
+    return normalizedDifference <= error ? "PASA" : "NO PASA";
+}
+
+function evaluatePowerRow(row) {
+    const key = row.dataset.powerRow;
+    const max = parseNumber(row.dataset.max);
+    const waves = ["1310", "1490", "1550"];
+    let completed = false;
+    let pass = true;
+
+    waves.forEach((wave) => {
+        const pattern = parseNumber(document.querySelector('[data-power-pattern="' + key + '-' + wave + '"]').value);
+        const reading = parseNumber(document.querySelector('[data-power-reading="' + key + '-' + wave + '"]').value);
+        if (reading === null) {
+            return;
+        }
+        completed = true;
+        if (Math.abs(reading - pattern) > max) {
+            pass = false;
+        }
+    });
+
+    if (!completed) {
+        return "";
+    }
+
+    return pass ? "PASA" : "NO PASA";
+}
+
+function evaluateAll() {
+    const mode = document.getElementById("tipo-equipo").value;
+    const results = [];
+
+    document.querySelectorAll("[data-otdr-row]").forEach((row) => {
+        const value = mode === "OTDR" ? evaluateOtdrRow(row) : "";
+        setResult(document.querySelector('[data-otdr-result="' + row.dataset.otdrRow + '"]'), value);
+        if (value) {
+            results.push(value);
+        }
+    });
+
+    document.querySelectorAll("[data-power-row]").forEach((row) => {
+        const value = evaluatePowerRow(row);
+        setResult(document.querySelector('[data-power-result="' + row.dataset.powerRow + '"]'), value);
+        if (value) {
+            results.push(value);
+        }
+    });
+
+    const general = results.length === 0 ? "" : results.every((value) => value === "PASA") ? "PASA" : "NO PASA";
+    setField("resultado-general", general, true);
+    document.getElementById("overallMessage").textContent = general ? "Resultado general: " + general : "Resultado pendiente.";
+}
+
+function applyMode() {
+    const mode = document.getElementById("tipo-equipo").value;
+    document.querySelectorAll('[data-section-mode="OTDR"]').forEach((section) => {
+        section.style.display = mode === "OTDR" ? "" : "none";
+    });
+    document.querySelectorAll("[data-photo-card]").forEach((card) => {
+        card.style.display = mode === "OTDR" || card.dataset.power === "true" ? "" : "none";
+    });
+    evaluateAll();
+}
+
+function collectFields() {
+    const fields = {};
+    FIELD_IDS.forEach((id) => {
+        const field = document.getElementById(id);
+        fields[id] = field ? field.value : "";
+    });
+    return fields;
+}
+
+function collectChecks() {
+    return Array.from(document.querySelectorAll("#estadoEquipo input")).map((checkbox) => ({
+        nombre: checkbox.value,
+        checked: checkbox.checked
+    }));
+}
+
+function applyChecks(items) {
+    if (!Array.isArray(items)) {
+        return;
+    }
+    const checked = new Set(items.filter((item) => item.checked).map((item) => item.nombre));
+    document.querySelectorAll("#estadoEquipo input").forEach((checkbox) => {
+        checkbox.checked = checked.has(checkbox.value);
+    });
+}
+
+function collectPhotos() {
+    return PHOTO_DEFS.map((photo) => {
+        const preview = document.querySelector('[data-photo-preview="' + photo.id + '"]');
+        return {
+            id: photo.id,
+            nombre: photo.nombre,
+            src: preview && preview.getAttribute("src") ? preview.getAttribute("src") : ""
+        };
+    });
+}
+
+function applyPhotos(photos) {
+    if (!Array.isArray(photos)) {
+        return;
+    }
+    photos.forEach((photo) => {
+        const preview = document.querySelector('[data-photo-preview="' + photo.id + '"]');
+        if (preview && photo.src) {
+            preview.src = photo.src;
+            preview.alt = photo.nombre || "Foto cargada";
+        }
+    });
+}
+
+function collectOtdrValues() {
+    return Array.from(document.querySelectorAll("[data-otdr-row]")).map((row) => {
+        const id = row.dataset.otdrRow;
+        const input = document.querySelector('[data-otdr-reading="' + id + '"]');
+        const result = document.querySelector('[data-otdr-result="' + id + '"]');
+        return {
+            id,
+            wavelength: row.dataset.wavelength,
+            key: row.dataset.key,
+            lectura1: input ? input.value : "",
+            resultado: result ? result.textContent : ""
+        };
+    });
+}
+
+function applyOtdrValues(values) {
+    if (!Array.isArray(values)) {
+        return;
+    }
+    values.forEach((item) => {
+        const input = document.querySelector('[data-otdr-reading="' + item.id + '"]');
+        if (input) {
+            input.value = item.lectura1 || "";
+        }
+    });
+}
+
+function collectPowerValues() {
+    return Array.from(document.querySelectorAll("[data-power-row]")).map((row) => {
+        const key = row.dataset.powerRow;
+        const result = document.querySelector('[data-power-result="' + key + '"]');
+        const lecturas = {};
+        ["1310", "1490", "1550"].forEach((wave) => {
+            const input = document.querySelector('[data-power-reading="' + key + '-' + wave + '"]');
+            lecturas[wave] = input ? input.value : "";
+        });
+        return { key, lecturas, resultado: result ? result.textContent : "" };
+    });
+}
+
+function applyPowerValues(values) {
+    if (!Array.isArray(values)) {
+        return;
+    }
+    values.forEach((item) => {
+        ["1310", "1490", "1550"].forEach((wave) => {
+            const input = document.querySelector('[data-power-reading="' + item.key + '-' + wave + '"]');
+            if (input) {
+                input.value = item.lecturas && item.lecturas[wave] ? item.lecturas[wave] : "";
+            }
+        });
+    });
+}
+
+function collectFormData() {
+    evaluateAll();
+    return {
+        fields: collectFields(),
+        estadoEquipo: collectChecks(),
+        photos: collectPhotos(),
+        otdr: collectOtdrValues(),
+        potencia: collectPowerValues()
+    };
+}
+
+function applyFormData(data) {
+    if (!data) {
+        return;
+    }
+    Object.entries(data.fields || {}).forEach(([id, value]) => setField(id, value, true));
+    applyChecks(data.estadoEquipo);
+    applyPhotos(data.photos);
+    applyOtdrValues(data.otdr);
+    applyPowerValues(data.potencia);
+    applyMode();
+    evaluateAll();
+}
+
+function inferEquipmentMode(text) {
+    const normalized = normalizeText(text);
+    if (normalized.includes("power meter") || normalized.includes("powermeter") || normalized.includes("power-meter")) {
+        return "POWER_METER";
+    }
+    return "OTDR";
+}
+
+function applyTaskPayload(payload) {
+    const tarea = payload.tarea || {};
+    const equipo = payload.equipo || {};
+    const source = [
+        tarea.nombreEquipo,
+        tarea.tipoEquipo,
+        tarea.nombreSolicitud,
+        tarea.nombreTarea,
+        tarea.detalle,
+        equipo.nombreEquipo,
+        equipo.modelo,
+        tarea.modelo
+    ].join(" ");
+
+    currentTareaId = tarea.id || currentTareaId;
+    setField("tarea", tarea.numero || tarea.id, true);
+    setField("marca", equipo.marca || tarea.marca, false);
+    setField("modelo", equipo.modelo || tarea.modelo || tarea.nombreEquipo, false);
+    setField("serie", equipo.serie || tarea.serie, false);
+    setField("usuario-asignado", equipo.usuarioFinal || tarea.usuarioFinal || tarea.usuarioAsignado || currentUsuario, false);
+    setField("revisado-por", currentUsuario, false);
+    setField("tipo-equipo", inferEquipmentMode(source), true);
+    setField("observaciones", tarea.detalle, false);
+
+    if (payload.preinforme && payload.preinforme.datos) {
+        applyFormData(payload.preinforme.datos);
+        setWorkflowStatus("Preinforme recuperado en estado " + payload.preinforme.estado + ".", false);
+        return;
+    }
+
+    applyMode();
+    setWorkflowStatus("Tarea cargada. Completa el informe " + FORM_TYPE.replace("_", " ") + ".", false);
+}
+
+function cargarTarea() {
+    setField("fecha", todayDate(), false);
+    setField("hora", currentTime(), false);
+    setField("tarea", currentTareaId, true);
+
+    if (!currentTareaId) {
+        setWorkflowStatus("Formulario abierto sin tarea conectada.", false);
+        return;
+    }
+
+    setWorkflowStatus("Cargando datos de tarea " + currentTareaId + "...", false);
+    fetch(API + "/tareas/" + encodeURIComponent(currentTareaId) + "/iniciar?usuario=" + encodeURIComponent(currentUsuario) + "&tipoFormulario=" + encodeURIComponent(FORM_TYPE), {
+        headers: getSessionHeaders()
+    })
+        .then(async (response) => {
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                throw new Error(data.error || data.msg || "No se pudo cargar la tarea.");
+            }
+            return data;
+        })
+        .then(applyTaskPayload)
+        .catch((error) => setWorkflowStatus(error.message, true));
+}
+
+function renderTableRows(data, type) {
+    if (type === "otdr") {
+        return data.otdr.map((row) => (
+            "<tr><td>" + escapeHtml(row.id) + "</td><td>" + escapeHtml(row.lectura1) + "</td><td>" + escapeHtml(row.resultado) + "</td></tr>"
+        )).join("");
+    }
+    return data.potencia.map((row) => (
+        "<tr><td>" + escapeHtml(row.key) + "</td><td>" + escapeHtml(row.lecturas["1310"]) + "</td><td>" + escapeHtml(row.lecturas["1490"]) + "</td><td>" + escapeHtml(row.lecturas["1550"]) + "</td><td>" + escapeHtml(row.resultado) + "</td></tr>"
+    )).join("");
+}
+
+function renderPreviewHtml(data) {
+    const fields = data.fields;
+    const photos = data.photos.filter((photo) => photo.src && (fields["tipo-equipo"] === "OTDR" || PHOTO_DEFS.find((item) => item.id === photo.id).power));
+    return '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><style>' +
+        'body{font-family:Arial,sans-serif;font-size:11px;color:#111827;margin:0}.page{width:210mm;min-height:297mm;margin:0 auto;padding:12mm;background:#fff}.header{border:1px solid #111827;display:grid;grid-template-columns:1fr 42mm}.title{display:grid;place-items:center;text-align:center;font-weight:700;padding:8px}.code{border-left:1px solid #111827;padding:8px;text-align:center}.grid{display:grid;grid-template-columns:repeat(3,1fr);border-left:1px solid #111827}.cell{border-right:1px solid #111827;border-bottom:1px solid #111827;padding:5px;min-height:23px}.cell strong{display:block;font-size:9px}.section{margin-top:8px;background:#111827;color:#fff;text-align:center;font-weight:700;padding:5px}.photos{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;border:1px solid #111827;border-top:0;padding:6px}.photos img{width:100%;height:55mm;object-fit:contain;border:1px solid #111827}table{width:100%;border-collapse:collapse}td,th{border:1px solid #111827;padding:5px}th{background:#111827;color:#fff}.obs{border:1px solid #111827;border-top:0;min-height:30px;padding:6px;white-space:pre-wrap}@page{size:A4;margin:0}' +
+        '</style></head><body><main class="page">' +
+        '<header class="header"><div class="title">Informe de resultados de la verificación de parámetros de equipos de medición óptica</div><div class="code">Código: ' + escapeHtml(FORM_TYPE.replace("_", " ")) + '<br>Resultado: ' + escapeHtml(fields["resultado-general"]) + '</div></header>' +
+        '<section class="grid">' +
+        '<div class="cell"><strong>Modelo</strong>' + escapeHtml(fields.modelo) + '</div><div class="cell"><strong>Fecha</strong>' + escapeHtml(fields.fecha) + '</div><div class="cell"><strong>Tipo</strong>' + escapeHtml(fields["tipo-equipo"]) + '</div>' +
+        '<div class="cell"><strong>Marca</strong>' + escapeHtml(fields.marca) + '</div><div class="cell"><strong>Hora</strong>' + escapeHtml(fields.hora) + '</div><div class="cell"><strong>Usuario</strong>' + escapeHtml(fields["usuario-asignado"]) + '</div>' +
+        '<div class="cell"><strong>Serie</strong>' + escapeHtml(fields.serie) + '</div><div class="cell"><strong>Tarea</strong>' + escapeHtml(fields.tarea) + '</div><div class="cell"><strong>Revisado por</strong>' + escapeHtml(fields["revisado-por"]) + '</div>' +
+        '</section>' +
+        '<div class="section">Fotos</div><section class="photos">' + (photos.length ? photos.map((photo) => '<figure><img src="' + photo.src + '" alt="' + escapeHtml(photo.nombre) + '"><figcaption>' + escapeHtml(photo.nombre) + '</figcaption></figure>').join("") : "Sin fotos cargadas.") + '</section>' +
+        (fields["tipo-equipo"] === "OTDR" ? '<div class="section">Medición OTDR</div><table><thead><tr><th>Medición</th><th>Lectura 1</th><th>Resultado</th></tr></thead><tbody>' + renderTableRows(data, "otdr") + '</tbody></table>' : "") +
+        '<div class="section">Lecturas de potencia</div><table><thead><tr><th>Atenuación</th><th>1310</th><th>1490</th><th>1550</th><th>Resultado</th></tr></thead><tbody>' + renderTableRows(data, "potencia") + '</tbody></table>' +
+        '<div class="section">Observaciones</div><section class="obs">' + escapeHtml(fields.observaciones) + '</section>' +
+        '</main></body></html>';
+}
+
+function previsualizar() {
+    const overlay = document.getElementById("previewOverlay");
+    const frame = document.getElementById("previewFrame");
+    frame.srcdoc = renderPreviewHtml(collectFormData());
+    overlay.classList.add("open");
+}
+
+function cerrarPrevisualizacion() {
+    document.getElementById("previewOverlay").classList.remove("open");
+}
+
+function imprimirPrevisualizacion() {
+    const frame = document.getElementById("previewFrame");
+    if (frame && frame.contentWindow) {
+        frame.contentWindow.focus();
+        frame.contentWindow.print();
+    }
+}
+
+function downloadBlob(content, fileName, mimeType) {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = fileName;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+}
+
+function descargar() {
+    const suffix = (currentTareaId || "sin_tarea").replace(/[^a-z0-9_-]+/gi, "_");
+    downloadBlob(
+        renderPreviewHtml(collectFormData()),
+        FORM_TYPE + "_" + suffix + ".html",
+        "text/html;charset=utf-8"
+    );
+    setWorkflowStatus("Informe descargado en formato HTML imprimible.", false);
+}
+
+function guardar(salir) {
+    if (!currentTareaId) {
+        setWorkflowStatus("No hay tarea conectada para guardar.", true);
+        return;
+    }
+
+    const datos = collectFormData();
+    setWorkflowStatus("Guardando preinforme...", false);
+    fetch(API + "/preinformes/" + encodeURIComponent(currentTareaId) + "/guardar", {
+        method: "POST",
+        headers: getSessionHeaders({ "Content-Type": "application/json" }),
+        body: JSON.stringify({
+            usuario: currentUsuario,
+            tipoFormulario: FORM_TYPE,
+            datos,
+            observacion: datos.fields.observaciones || ""
+        })
+    })
+        .then(async (response) => {
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                throw new Error(data.error || data.msg || "No se pudo guardar el preinforme.");
+            }
+            return data;
+        })
+        .then((data) => {
+            setWorkflowStatus(data.msg + " Estado: " + data.preinforme.estado + ".", false);
+            if (salir) {
+                window.location.href = "index.html";
+            }
+        })
+        .catch((error) => setWorkflowStatus(error.message, true));
+}
+
+function inicializar() {
+    document.title = FORM_TYPE.replace("_", " ") + " | Informe óptico";
+    document.getElementById("formSub").textContent = "Código: " + FORM_TYPE.replace("_", " ") + " | Base FOR HEL 07 óptico";
+    buildPhotoGrid();
+    buildOtdrRows("otdr1310Body", "1310", OTDR_1310);
+    buildOtdrRows("otdr1550Body", "1550", OTDR_1550);
+    buildPowerRows();
+    bindPhotoInputs();
+    document.querySelectorAll("[data-otdr-reading], [data-power-reading]").forEach((input) => {
+        input.addEventListener("input", evaluateAll);
+    });
+    document.getElementById("tipo-equipo").addEventListener("change", applyMode);
+    applyMode();
+    cargarTarea();
+}
+
+document.addEventListener("DOMContentLoaded", inicializar);
+</script>
+</body>
+</html>

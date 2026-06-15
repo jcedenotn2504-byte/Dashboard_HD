@@ -1,0 +1,28 @@
+{
+  "name": "dashboard-hd-api",
+  "version": "1.0.0",
+  "description": "API de Help Desk con Express, PostgreSQL y JWT",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --require ./tests/helpers/test_setup.js --test tests/*.js"
+  },
+  "keywords": [
+    "express",
+    "postgres",
+    "jwt",
+    "helpdesk"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.1.1",
+    "pg": "^8.16.3"
+  }
+}

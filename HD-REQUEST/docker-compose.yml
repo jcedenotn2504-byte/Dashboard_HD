@@ -1,0 +1,77 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: hd-request-backend
+    environment:
+      APP_NAME: HD-REQUEST
+      ENVIRONMENT: development
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-hd_request}:${POSTGRES_PASSWORD:-hd_request}@postgres:5432/${POSTGRES_DB:-hd_request}
+      REDIS_URL: redis://redis:6379/0
+      CORS_ORIGINS: http://localhost:${FRONTEND_PORT:-5173},http://127.0.0.1:${FRONTEND_PORT:-5173},http://localhost:3000
+      AGENT_OFFLINE_SECONDS: ${AGENT_OFFLINE_SECONDS:-90}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-change-this-hd-request-secret}
+      JWT_EXPIRATION_MINUTES: ${JWT_EXPIRATION_MINUTES:-480}
+      DEFAULT_ADMIN_USERNAME: ${DEFAULT_ADMIN_USERNAME:-admin}
+      DEFAULT_ADMIN_PASSWORD: ${DEFAULT_ADMIN_PASSWORD:-admin123}
+      HTTPS_REDIRECT_ENABLED: ${HTTPS_REDIRECT_ENABLED:-false}
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3)\""]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8000}
+    container_name: hd-request-frontend
+    ports:
+      - "${FRONTEND_PORT:-5173}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: hd-request-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-hd_request}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-hd_request}
+      POSTGRES_DB: ${POSTGRES_DB:-hd_request}
+    ports:
+      - "5434:5432"
+    volumes:
+      - hd-request-postgres:/var/lib/postgresql/data
+      - ./db/001_schema.sql:/docker-entrypoint-initdb.d/001_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: hd-request-redis
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6380:6379"
+    volumes:
+      - hd-request-redis:/data
+    restart: unless-stopped
+
+volumes:
+  hd-request-postgres:
+  hd-request-redis:

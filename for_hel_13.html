@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOR HEL 13 | Mantenimiento de pinzas</title>
+<style>
+:root {
+    --ink: #111827;
+    --muted: #4b5563;
+    --line: #111827;
+    --sheet: #ffffff;
+    --soft: #f3f4f6;
+    --blue: #2563eb;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #eef3f8;
+    color: var(--ink);
+}
+.page {
+    width: min(1180px, calc(100% - 24px));
+    margin: 0 auto;
+    padding: 24px 0 42px;
+    display: grid;
+    gap: 14px;
+}
+.topbar,
+.topbar-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.topbar {
+    padding: 12px 14px;
+    border: 1px solid #d1d8e0;
+    border-radius: 12px;
+    background: #ffffff;
+}
+.back-link,
+.action-link,
+.action-btn {
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+.action-link.secondary,
+.action-btn.secondary {
+    background: #eef4ff;
+    color: var(--blue);
+}
+.workflow-status {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 0.88rem;
+}
+.sheet-wrap {
+    overflow-x: auto;
+    padding: 18px;
+    border: 1px solid #d1d8e0;
+    border-radius: 14px;
+    background: #ffffff;
+}
+.for-hel-sheet {
+    width: 100%;
+    min-width: 1040px;
+    border-collapse: collapse;
+    table-layout: fixed;
+    background: var(--sheet);
+    border: 2px solid var(--line);
+}
+.for-hel-sheet col:nth-child(1) { width: 15.6%; }
+.for-hel-sheet col:nth-child(2) { width: 13.8%; }
+.for-hel-sheet col:nth-child(3) { width: 16%; }
+.for-hel-sheet col:nth-child(4) { width: 14.8%; }
+.for-hel-sheet col:nth-child(5) { width: 21.3%; }
+.for-hel-sheet col:nth-child(6) { width: 17.5%; }
+.for-hel-sheet col:nth-child(7) { width: 24.1%; }
+.for-hel-sheet td,
+.for-hel-sheet th {
+    height: 30px;
+    padding: 5px 7px;
+    border: 1px solid var(--line);
+    font-size: 0.86rem;
+    vertical-align: middle;
+}
+.logo-cell {
+    height: 70px;
+    text-align: center;
+}
+.logo-cell img {
+    max-width: 220px;
+    max-height: 66px;
+    object-fit: contain;
+}
+.title-cell {
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+.code-cell {
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+.label-cell {
+    font-weight: 700;
+    text-transform: uppercase;
+}
+.section-cell {
+    background: #e5e7eb;
+    text-align: center;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+.input-cell input,
+.input-cell select,
+.input-cell textarea {
+    width: 100%;
+    min-height: 28px;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    outline: none;
+}
+.input-cell select {
+    appearance: auto;
+}
+.value-cell {
+    color: var(--muted);
+    font-weight: 600;
+}
+.photo-cell {
+    height: 220px;
+    padding: 10px;
+}
+.photo-box {
+    min-height: 190px;
+    display: grid;
+    place-items: center;
+    gap: 8px;
+    color: #6b7280;
+    text-align: center;
+}
+.photo-box input {
+    width: auto;
+}
+.photo-box img {
+    max-width: 100%;
+    max-height: 170px;
+    object-fit: contain;
+}
+.reading-input {
+    text-align: center;
+}
+.reading-error {
+    color: var(--muted);
+    text-align: center;
+}
+.blank-row td {
+    height: 24px;
+}
+@media (max-width: 860px) {
+    .topbar {
+        display: grid;
+    }
+}
+@media print {
+    body { background: #ffffff; }
+    .topbar,
+    .workflow-status { display: none; }
+    .page { width: 100%; padding: 0; }
+    .sheet-wrap { border: 0; padding: 0; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+<nav class="topbar">
+<a class="back-link" href="index.html#inicio">Volver</a>
+<div class="topbar-actions">
+<button class="action-btn secondary" type="button" onclick="guardar(false)">Guardar</button>
+<button class="action-btn" type="button" onclick="descargar()">Descargar</button>
+<a class="action-link secondary" href="formatos-informes/FOR_HEL_13__INFORME%20DE%20MANTENIMIENTO%20-%20VER%201_PINZAS-131386224-mariovela%20%282%29.xlsx">Abrir XLSX original</a>
+</div>
+</nav>
+
+<p id="workflowStatus" class="workflow-status">Esperando datos de tarea.</p>
+
+<section class="sheet-wrap" aria-label="FOR HEL 13">
+<table id="forHel13Table" class="for-hel-sheet">
+<colgroup><col><col><col><col><col><col><col></colgroup>
+<tbody>
+<tr class="blank-row"><td colspan="7">&nbsp;</td></tr>
+<tr>
+<td class="logo-cell" colspan="2"><img src="assets/telconet-latam-logo.png" alt="Telconet Latam"></td>
+<td class="title-cell" colspan="4">Informe de resultados de la verificación de parámetros de equipos de medición eléctrica</td>
+<td class="code-cell">Código: FOR HEL 13<br>Versión: 1 (21 01 25)</td>
+</tr>
+<tr class="blank-row"><td colspan="7">&nbsp;</td></tr>
+<tr>
+<td class="label-cell">MARCA:</td>
+<td class="input-cell" colspan="3"><input id="marca" data-field="marca" aria-label="Marca"></td>
+<td class="label-cell">TAREA:</td>
+<td class="input-cell" colspan="2"><input id="tarea" data-field="tarea" aria-label="Tarea"></td>
+</tr>
+<tr>
+<td class="label-cell">MODELO:</td>
+<td class="input-cell" colspan="6"><input id="modelo" data-field="modelo" aria-label="Modelo"></td>
+</tr>
+<tr>
+<td class="label-cell">SERIE:</td>
+<td class="input-cell" colspan="6"><input id="serie" data-field="serie" aria-label="Serie"></td>
+</tr>
+<tr>
+<td class="label-cell" colspan="2">REVISADO POR:</td>
+<td class="input-cell" colspan="5"><input id="revisadoPor" data-field="revisadoPor" aria-label="Revisado por"></td>
+</tr>
+<tr class="blank-row"><td colspan="7">&nbsp;</td></tr>
+<tr><td class="section-cell" colspan="7">ESTADO DEL EQUIPO</td></tr>
+<tr>
+<td class="label-cell" colspan="2">PANTALLA</td>
+<td class="input-cell" colspan="2"><select data-field="estadoPantalla"><option>Buen estado</option><option>Regular</option><option>Mal estado</option></select></td>
+<td class="label-cell" colspan="2">BATERÍA</td>
+<td class="input-cell"><select data-field="estadoBateria"><option>Buen estado</option><option>Regular</option><option>Mal estado</option></select></td>
+</tr>
+<tr>
+<td class="label-cell" colspan="2">GATILLO</td>
+<td class="input-cell" colspan="2"><select data-field="estadoGatillo"><option>Buen estado</option><option>Regular</option><option>Mal estado</option></select></td>
+<td class="label-cell" colspan="2">PERILLA DE SELECCIÓN</td>
+<td class="input-cell"><select data-field="estadoPerilla"><option>Buen estado</option><option>Regular</option><option>Mal estado</option></select></td>
+</tr>
+<tr>
+<td class="label-cell" colspan="2">MORDAZO</td>
+<td class="input-cell" colspan="2"><select data-field="estadoMordazo"><option>Buen estado</option><option>Regular</option><option>Mal estado</option></select></td>
+<td class="label-cell" colspan="2">PUNTAS DE PRUEBA</td>
+<td class="input-cell"><select data-field="estadoPuntas"><option>Buen estado</option><option>Regular</option><option>Mal estado</option></select></td>
+</tr>
+<tr class="blank-row"><td colspan="7">&nbsp;</td></tr>
+<tr><td class="section-cell" colspan="7">DATOS DEL EQUIPO PATRÓN</td></tr>
+<tr>
+<td class="label-cell">MARCA:</td>
+<td class="value-cell">Klein Tools</td>
+<td class="label-cell">MODELO:</td>
+<td class="value-cell" colspan="2">CL900</td>
+<td class="label-cell">SERIE:</td>
+<td class="value-cell">10-SEG-20231220-0445</td>
+</tr>
+<tr><td class="section-cell" colspan="7">FOTO DEL ESTADO DEL EQUIPO</td></tr>
+<tr>
+<td class="photo-cell input-cell" colspan="7">
+<div class="photo-box">
+<input id="fotoEstado1" type="file" accept="image/*" data-photo-input="fotoEstado1">
+<img data-photo-preview="fotoEstado1" alt="Foto del estado del equipo 1">
+<span>Foto del estado del equipo</span>
+</div>
+</td>
+</tr>
+<tr class="blank-row"><td colspan="7">&nbsp;</td></tr>
+<tr>
+<td class="photo-cell input-cell" colspan="7">
+<div class="photo-box">
+<input id="fotoEstado2" type="file" accept="image/*" data-photo-input="fotoEstado2">
+<img data-photo-preview="fotoEstado2" alt="Foto del estado del equipo 2">
+<span>Foto complementaria</span>
+</div>
+</td>
+</tr>
+<tr class="blank-row"><td colspan="7">&nbsp;</td></tr>
+<tr><td class="section-cell" colspan="7">LECTURAS</td></tr>
+<tr>
+<td>&nbsp;</td>
+<td class="section-cell">LECTURA</td>
+<td class="section-cell">PATRÓN</td>
+<td class="section-cell">ERROR</td>
+<td class="section-cell">LECTURA</td>
+<td class="section-cell">PATRÓN</td>
+<td class="section-cell">ERROR</td>
+</tr>
+<tr data-reading-row="tensionCc">
+<td class="label-cell">TENSIÓN CC</td>
+<td class="input-cell"><input class="reading-input" data-reading="lectura1" value="11.99" inputmode="decimal"></td>
+<td class="input-cell"><input class="reading-input" data-reading="patron1" value="12.0" inputmode="decimal"></td>
+<td class="reading-error" data-reading-error="error1">0.01</td>
+<td class="input-cell"><input class="reading-input" data-reading="lectura2" inputmode="decimal"></td>
+<td class="input-cell"><input class="reading-input" data-reading="patron2" inputmode="decimal"></td>
+<td class="reading-error" data-reading-error="error2"></td>
+</tr>
+<tr data-reading-row="tensionAc">
+<td class="label-cell">TENSIÓN AC</td>
+<td class="input-cell"><input class="reading-input" data-reading="lectura1" value="127.3" inputmode="decimal"></td>
+<td class="input-cell"><input class="reading-input" data-reading="patron1" value="127.5" inputmode="decimal"></td>
+<td class="reading-error" data-reading-error="error1">0.2</td>
+<td class="input-cell"><input class="reading-input" data-reading="lectura2" inputmode="decimal"></td>
+<td class="input-cell"><input class="reading-input" data-reading="patron2" inputmode="decimal"></td>
+<td class="reading-error" data-reading-error="error2"></td>
+</tr>
+<tr data-reading-row="intensidadCc">
+<td class="label-cell">INTENSIDAD CC</td>
+<td class="input-cell"><input class="reading-input" data-reading="lectura1" value="1.7" inputmode="decimal"></td>
+<td class="input-cell"><input class="reading-input" data-reading="patron1" value="1.4" inputmode="decimal"></td>
+<td class="reading-error" data-reading-error="error1">0.3</td>
+<td class="input-cell"><input class="reading-input" data-reading="lectura2" inputmode="decimal"></td>
+<td class="input-cell"><input class="reading-input" data-reading="patron2" inputmode="decimal"></td>
+<td class="reading-error" data-reading-error="error2"></td>
+</tr>
+<tr data-reading-row="intensidadAc">
+<td class="label-cell">INTENSIDAD AC</td>
+<td class="input-cell"><input class="reading-input" data-reading="lectura1" value="2.4" inputmode="decimal"></td>
+<td class="input-cell"><input class="reading-input" data-reading="patron1" value="2.6" inputmode="decimal"></td>
+<td class="reading-error" data-reading-error="error1">0.2</td>
+<td class="input-cell"><input class="reading-input" data-reading="lectura2" inputmode="decimal"></td>
+<td class="input-cell"><input class="reading-input" data-reading="patron2" inputmode="decimal"></td>
+<td class="reading-error" data-reading-error="error2"></td>
+</tr>
+<tr data-reading-row="resistencia">
+<td class="label-cell">RESISTENCIA</td>
+<td class="input-cell"><input class="reading-input" data-reading="lectura1" value="0.8" inputmode="decimal"></td>
+<td class="input-cell"><input class="reading-input" data-reading="patron1" value="1.0" inputmode="decimal"></td>
+<td class="reading-error" data-reading-error="error1">0.2</td>
+<td class="input-cell"><input class="reading-input" data-reading="lectura2" inputmode="decimal"></td>
+<td class="input-cell"><input class="reading-input" data-reading="patron2" inputmode="decimal"></td>
+<td class="reading-error" data-reading-error="error2"></td>
+</tr>
+</tbody>
+</table>
+</section>
+</main>
+
+<script>
+const API = window.API || (window.location.origin + "/api");
+const SESSION_TOKEN_KEY = "skynetSessionToken";
+const params = new URLSearchParams(window.location.search);
+let currentTareaId = params.get("tareaId") || "";
+let currentUsuario = localStorage.getItem("skynetSessionUser") || params.get("usuario") || localStorage.getItem("skynetUsuario") || "";
+
+function getSessionToken() {
+    return (localStorage.getItem(SESSION_TOKEN_KEY) || "").trim();
+}
+
+function getSessionHeaders(extra) {
+    const token = getSessionToken();
+    return {
+        ...(extra || {}),
+        ...(token ? { Authorization: "Bearer " + token } : {}),
+        ...(currentUsuario ? { "X-Session-User": currentUsuario, "X-Skynet-User": currentUsuario } : {})
+    };
+}
+
+function setWorkflowStatus(message, isError) {
+    const status = document.getElementById("workflowStatus");
+    status.textContent = message;
+    status.style.background = isError ? "#fef2f2" : "#eff6ff";
+    status.style.color = isError ? "#991b1b" : "#1d4ed8";
+}
+
+function parseNumber(value) {
+    const normalized = String(value || "").replace(",", ".").trim();
+    if (!normalized) {
+        return null;
+    }
+    const number = Number(normalized);
+    return Number.isFinite(number) ? number : null;
+}
+
+function formatNumber(value) {
+    if (value === null || value === undefined || value === "") {
+        return "";
+    }
+    return Number(value).toFixed(2).replace(/\.?0+$/, "");
+}
+
+function setField(id, value, force) {
+    const field = document.getElementById(id);
+    if (field && (force || !field.value) && value !== undefined && value !== null && value !== "") {
+        field.value = value;
+    }
+}
+
+function readFileAsDataUrl(file) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error("No se pudo cargar la foto."));
+        reader.readAsDataURL(file);
+    });
+}
+
+function bindPhotoInputs() {
+    document.querySelectorAll("[data-photo-input]").forEach((input) => {
+        input.addEventListener("change", async () => {
+            const file = input.files && input.files[0];
+            const preview = document.querySelector('[data-photo-preview="' + input.dataset.photoInput + '"]');
+            if (!file || !preview) {
+                return;
+            }
+            try {
+                preview.src = await readFileAsDataUrl(file);
+            } catch (error) {
+                setWorkflowStatus(error.message, true);
+            }
+        });
+    });
+}
+
+function calculateReadingErrors() {
+    document.querySelectorAll("[data-reading-row]").forEach((row) => {
+        ["1", "2"].forEach((group) => {
+            const lectura = parseNumber(row.querySelector('[data-reading="lectura' + group + '"]').value);
+            const patron = parseNumber(row.querySelector('[data-reading="patron' + group + '"]').value);
+            const errorCell = row.querySelector('[data-reading-error="error' + group + '"]');
+            errorCell.textContent = lectura === null || patron === null ? "" : formatNumber(Math.abs(lectura - patron));
+        });
+    });
+}
+
+function collectFields() {
+    const fields = {};
+    document.querySelectorAll("[data-field]").forEach((field) => {
+        fields[field.dataset.field] = field.value;
+    });
+    return fields;
+}
+
+function collectPhotos() {
+    return Array.from(document.querySelectorAll("[data-photo-preview]")).map((preview) => ({
+        id: preview.dataset.photoPreview,
+        src: preview.getAttribute("src") || ""
+    }));
+}
+
+function collectReadings() {
+    calculateReadingErrors();
+    return Array.from(document.querySelectorAll("[data-reading-row]")).map((row) => {
+        const item = { id: row.dataset.readingRow };
+        row.querySelectorAll("[data-reading]").forEach((input) => {
+            item[input.dataset.reading] = input.value;
+        });
+        row.querySelectorAll("[data-reading-error]").forEach((cell) => {
+            item[cell.dataset.readingError] = cell.textContent;
+        });
+        return item;
+    });
+}
+
+function collectFormData() {
+    return {
+        fields: collectFields(),
+        photos: collectPhotos(),
+        lecturas: collectReadings()
+    };
+}
+
+function applyFormData(data) {
+    if (!data) {
+        return;
+    }
+    Object.entries(data.fields || {}).forEach(([id, value]) => {
+        const field = document.querySelector('[data-field="' + id + '"]');
+        if (field && value !== undefined && value !== null) {
+            field.value = value;
+        }
+    });
+    (data.photos || []).forEach((photo) => {
+        const preview = document.querySelector('[data-photo-preview="' + photo.id + '"]');
+        if (preview && photo.src) {
+            preview.src = photo.src;
+        }
+    });
+    (data.lecturas || []).forEach((item) => {
+        const row = document.querySelector('[data-reading-row="' + item.id + '"]');
+        if (!row) {
+            return;
+        }
+        row.querySelectorAll("[data-reading]").forEach((input) => {
+            if (item[input.dataset.reading] !== undefined) {
+                input.value = item[input.dataset.reading];
+            }
+        });
+    });
+    calculateReadingErrors();
+}
+
+function applyTaskPayload(payload) {
+    const tarea = payload.tarea || {};
+    const equipo = payload.equipo || {};
+    currentTareaId = tarea.id || currentTareaId;
+    setField("tarea", tarea.numero || tarea.id, true);
+    setField("marca", equipo.marca || tarea.marca, false);
+    setField("modelo", equipo.modelo || tarea.modelo || tarea.nombreEquipo, false);
+    setField("serie", equipo.serie || tarea.serie, false);
+    setField("revisadoPor", currentUsuario, false);
+
+    if (payload.preinforme && payload.preinforme.datos) {
+        applyFormData(payload.preinforme.datos);
+        setWorkflowStatus("Preinforme recuperado en estado " + payload.preinforme.estado + ".", false);
+        return;
+    }
+
+    setWorkflowStatus("Tarea cargada. Completa el FOR HEL 13.", false);
+}
+
+function cargarTarea() {
+    setField("tarea", currentTareaId, true);
+    if (!currentTareaId) {
+        setWorkflowStatus("Formulario abierto sin tarea conectada.", false);
+        return;
+    }
+    setWorkflowStatus("Cargando datos de tarea " + currentTareaId + "...", false);
+    fetch(API + "/tareas/" + encodeURIComponent(currentTareaId) + "/iniciar?usuario=" + encodeURIComponent(currentUsuario) + "&tipoFormulario=FOR_HEL_13", {
+        headers: getSessionHeaders()
+    })
+        .then(async (response) => {
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                throw new Error(data.error || data.msg || "No se pudo cargar la tarea.");
+            }
+            return data;
+        })
+        .then(applyTaskPayload)
+        .catch((error) => setWorkflowStatus(error.message, true));
+}
+
+function guardar(salir) {
+    if (!currentTareaId) {
+        setWorkflowStatus("No hay tarea conectada para guardar.", true);
+        return;
+    }
+    const datos = collectFormData();
+    setWorkflowStatus("Guardando preinforme...", false);
+    fetch(API + "/preinformes/" + encodeURIComponent(currentTareaId) + "/guardar", {
+        method: "POST",
+        headers: getSessionHeaders({ "Content-Type": "application/json" }),
+        body: JSON.stringify({
+            usuario: currentUsuario,
+            tipoFormulario: "FOR_HEL_13",
+            datos,
+            observacion: ""
+        })
+    })
+        .then(async (response) => {
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                throw new Error(data.error || data.msg || "No se pudo guardar el preinforme.");
+            }
+            return data;
+        })
+        .then((data) => {
+            setWorkflowStatus(data.msg + " Estado: " + data.preinforme.estado + ".", false);
+            if (salir) {
+                window.location.href = "index.html";
+            }
+        })
+        .catch((error) => setWorkflowStatus(error.message, true));
+}
+
+function replaceControlsForDownload(clone) {
+    clone.querySelectorAll("input, select, textarea").forEach((control) => {
+        if (control.type === "file") {
+            control.remove();
+            return;
+        }
+        const span = document.createElement("span");
+        span.textContent = control.value || "";
+        control.replaceWith(span);
+    });
+    clone.querySelectorAll(".photo-box span").forEach((span) => {
+        span.remove();
+    });
+}
+
+function descargar() {
+    calculateReadingErrors();
+    const clone = document.getElementById("forHel13Table").cloneNode(true);
+    replaceControlsForDownload(clone);
+    const html = '<html><head><meta charset="UTF-8"></head><body>' + clone.outerHTML + '</body></html>';
+    const blob = new Blob([html], { type: "application/vnd.ms-excel;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    const suffix = (currentTareaId || "sin_tarea").replace(/[^a-z0-9_-]+/gi, "_");
+    link.href = url;
+    link.download = "FOR_HEL_13_" + suffix + ".xls";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    setWorkflowStatus("FOR HEL 13 descargado en formato Excel-compatible.", false);
+}
+
+function inicializar() {
+    bindPhotoInputs();
+    document.querySelectorAll("[data-reading]").forEach((input) => {
+        input.addEventListener("input", calculateReadingErrors);
+    });
+    calculateReadingErrors();
+    cargarTarea();
+}
+
+document.addEventListener("DOMContentLoaded", inicializar);
+</script>
+</body>
+</html>

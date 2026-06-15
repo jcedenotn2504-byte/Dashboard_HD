@@ -1,0 +1,12 @@
+{
+  "server_url": "http://localhost:8000",
+  "heartbeat_interval_seconds": 30,
+  "inventory_interval_seconds": 21600,
+  "monitoring_interval_seconds": 60,
+  "command_poll_interval_seconds": 10,
+  "remote_enabled": true,
+  "request_timeout_seconds": 10,
+  "command_timeout_seconds": 120,
+  "powershell_bin": "powershell.exe",
+  "allow_reboot_shutdown": true
+}

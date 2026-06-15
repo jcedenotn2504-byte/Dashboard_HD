@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Principal Help Desk</title>
+<style>
+:root {
+    --bg-1: #081c15;
+    --bg-2: #1b4332;
+    --panel: rgba(255, 255, 255, 0.92);
+    --text: #102a1f;
+    --muted: #486357;
+    --primary: #2d6a4f;
+    --primary-dark: #1f513b;
+    --accent: #95d5b2;
+    --shadow: 0 18px 45px rgba(8, 28, 21, 0.22);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background:
+        radial-gradient(circle at top left, rgba(149, 213, 178, 0.28), transparent 30%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2));
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+}
+
+.dashboard {
+    width: min(1100px, 100%);
+    background: var(--panel);
+    color: var(--text);
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: var(--shadow);
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 24px;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.hero h1 {
+    margin: 0 0 10px;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.05;
+}
+
+.hero p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.status-card {
+    background: linear-gradient(135deg, var(--primary), #40916c);
+    color: #ffffff;
+    border-radius: 20px;
+    padding: 22px;
+}
+
+.status-card span {
+    display: inline-block;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.85;
+    margin-bottom: 10px;
+}
+
+.status-card strong {
+    display: block;
+    font-size: 1.9rem;
+    margin-bottom: 8px;
+}
+
+.button-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.nav-button {
+    text-decoration: none;
+    color: inherit;
+    background: #ffffff;
+    border: 1px solid rgba(45, 106, 79, 0.12);
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: 0 10px 24px rgba(16, 42, 31, 0.08);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.nav-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 28px rgba(16, 42, 31, 0.12);
+    border-color: rgba(45, 106, 79, 0.35);
+}
+
+.nav-button.primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #ffffff;
+}
+
+.nav-button .tag {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(149, 213, 178, 0.22);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+.nav-button.primary .tag {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.nav-button h2 {
+    margin: 0 0 8px;
+    font-size: 1.25rem;
+}
+
+.nav-button p {
+    margin: 0;
+    line-height: 1.55;
+    color: inherit;
+    opacity: 0.88;
+}
+
+@media (max-width: 820px) {
+    .hero,
+    .button-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard {
+        padding: 22px;
+    }
+}
+</style>
+</head>
+<body>
+<main class="dashboard">
+    <section class="hero">
+        <div>
+            <h1>Dashboard de Help Desk</h1>
+            <p>Panel principal para acceder rapido a tus modulos de soporte, formularios tecnicos y vistas futuras del sistema.</p>
+        </div>
+        <aside class="status-card">
+            <span>Acceso directo</span>
+            <strong>4 botones</strong>
+            <p>Uno de ellos abre el formulario `helpdesk_final_mejorado.html`.</p>
+        </aside>
+    </section>
+
+    <section class="button-grid">
+        <a class="nav-button primary" href="./helpdesk_final_mejorado.html">
+            <span class="tag">Principal</span>
+            <h2>Formulario Help Desk</h2>
+            <p>Abre el archivo de evaluacion y registro tecnico del equipo.</p>
+        </a>
+
+        <a class="nav-button" href="./dashboard_principal.html">
+            <span class="tag">Dashboard</span>
+            <h2>Inicio</h2>
+            <p>Recarga y vuelve al panel principal del sistema.</p>
+        </a>
+
+        <a class="nav-button" href="#reportes">
+            <span class="tag">Proximo modulo</span>
+            <h2>Reportes</h2>
+            <p>Espacio reservado para enlazar futuros reportes o estadisticas.</p>
+        </a>
+
+        <a class="nav-button" href="#configuracion">
+            <span class="tag">Proximo modulo</span>
+            <h2>Configuracion</h2>
+            <p>Espacio disponible para agregar accesos a usuarios, equipos o parametros.</p>
+        </a>
+    </section>
+</main>
+</body>
+</html>

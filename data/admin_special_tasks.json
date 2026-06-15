@@ -1,0 +1,272 @@
+{
+  "_nota_general": "Catalogo de tareas especiales CERT del dashboard. Activa enabled=true y completa task_id/asignacion cuando quieras usar una.",
+  "_nota_regex": "Cada trigger_patterns debe capturar el objetivo en un grupo llamado target o en el primer grupo regular.",
+  "special_tasks": [
+    {
+      "key": "unlock_user",
+      "enabled": true,
+      "task_id": 12475,
+      "asset_label": "usuario",
+      "trigger_patterns": [
+        "\\bdesbloquear\\s+(?:al\\s+)?usuario\\s+(?P<target>[a-z0-9._-]+)\\b",
+        "\\bdesbloquea(?:r)?\\s+al\\s+usuario\\s+(?P<target>[a-z0-9._-]+)\\b",
+        "\\bdesbloquea(?:r)?\\s+a\\s+(?P<target>[a-z0-9._-]+)\\b",
+        "\\bdesbloquea(?:r)?\\s+(?P<target>[a-z0-9._-]+)\\b",
+        "\\bunlockuser\\s*:\\s*(?P<target>[a-z0-9._-]+)\\b",
+        "\\bunlockuser\\s+(?P<target>[a-z0-9._-]+)\\b"
+      ],
+      "observation_template": "unlockuser:{target}",
+      "success_title": "Tarea especial de desbloquear usuario",
+      "case_subject_prefix": "UNLOCK_USER",
+      "case_status": "unlock_user_task",
+      "assignment_login_usuario": "cvalle",
+      "assignment_ciudad": "Guayaquil",
+      "assignment_departamento": "Seguridad Logica"
+    },
+    {
+      "key": "assign_token",
+      "enabled": true,
+      "task_id": 12438,
+      "asset_label": "usuario token",
+      "trigger_patterns": [
+        "\\basignar\\s+token\\s+(?P<target>[a-z0-9._-]+)\\b",
+        "\\basignar\\s+token\\s+al\\s+usuario\\s+(?P<target>[a-z0-9._-]+)\\b",
+        "\\basigna(?:r)?\\s+token\\s+a\\s+(?P<target>[a-z0-9._-]+)\\b",
+        "\\basignaro\\s+token\\s+(?P<target>[a-z0-9._-]+)\\b",
+        "\\baddtoken\\s*:\\s*(?P<target>[a-z0-9._-]+)\\b",
+        "\\baddtoken\\s+(?P<target>[a-z0-9._-]+)\\b"
+      ],
+      "observation_template": "addtoken:{target}",
+      "success_title": "Tarea especial de asignar token",
+      "case_subject_prefix": "ASSIGN_TOKEN",
+      "case_status": "assign_token_task",
+      "assignment_login_usuario": "cvalle",
+      "assignment_ciudad": "Guayaquil",
+      "assignment_departamento": "Seguridad Logica"
+    },
+    {
+      "key": "remove_token",
+      "enabled": true,
+      "task_id": 12439,
+      "asset_label": "usuario token",
+      "trigger_patterns": [
+        "\\bretirar\\s+token\\s+(?:del\\s+usuario\\s+)?(?P<target>[a-z0-9._-]+)\\b",
+        "\\bquitar\\s+token\\s+(?:del\\s+usuario\\s+)?(?P<target>[a-z0-9._-]+)\\b",
+        "\\bremover\\s+token\\s+(?:del\\s+usuario\\s+)?(?P<target>[a-z0-9._-]+)\\b",
+        "\\bremove\\s+token\\s+(?P<target>[a-z0-9._-]+)\\b",
+        "\\bremovetoken\\s*:\\s*(?P<target>[a-z0-9._-]+)\\b",
+        "\\bremovetoken\\s+(?P<target>[a-z0-9._-]+)\\b"
+      ],
+      "observation_template": "removetoken:{target}",
+      "success_title": "Tarea especial de retirar token",
+      "case_subject_prefix": "REMOVE_TOKEN",
+      "case_status": "remove_token_task",
+      "assignment_login_usuario": "cvalle",
+      "assignment_ciudad": "Guayaquil",
+      "assignment_departamento": "Seguridad Logica"
+    },
+    {
+      "key": "enable_user",
+      "enabled": true,
+      "task_id": 14581,
+      "asset_label": "usuario",
+      "trigger_patterns": [
+        "\\bhabilita\\s+a\\s+(?P<target>[a-z0-9._-]+)\\b",
+        "\\bhabilita\\s+al\\s+usuario\\s+(?P<target>[a-z0-9._-]+)\\b",
+        "\\bhabilitame\\s+(?:al\\s+usuario\\s+)?(?P<target>[a-z0-9._-]+)\\b",
+        "\\bhabilitar\\s+(?:al\\s+)?usuario\\s+(?P<target>[a-z0-9._-]+)\\b",
+        "\\bhabilitar\\s+(?P<target>[a-z0-9._-]+)\\b",
+        "\\bhabilita\\s+(?P<target>[a-z0-9._-]+)\\b",
+        "\\benableuser\\s*:\\s*(?P<target>[a-z0-9._-]+)\\b",
+        "\\benableuser\\s+(?P<target>[a-z0-9._-]+)\\b"
+      ],
+      "observation_template": "enableuser:{target}",
+      "success_title": "Tarea especial de habilitar usuario",
+      "case_subject_prefix": "ENABLE_USER",
+      "case_status": "enable_user_task",
+      "assignment_login_usuario": "cvalle",
+      "assignment_ciudad": "Guayaquil",
+      "assignment_departamento": "Seguridad Logica"
+    },
+    {
+      "key": "disable_user",
+      "enabled": true,
+      "task_id": 14582,
+      "asset_label": "usuario",
+      "trigger_patterns": [
+        "\\binhabilita\\s+a\\s+(?P<target>[a-z0-9._-]+)\\b",
+        "\\binhabilita\\s+al\\s+usuario\\s+(?P<target>[a-z0-9._-]+)\\b",
+        "\\binhabilitame\\s+(?:al\\s+usuario\\s+)?(?P<target>[a-z0-9._-]+)\\b",
+        "\\binhabilitar\\s+(?:al\\s+)?usuario\\s+(?P<target>[a-z0-9._-]+)\\b",
+        "\\binhabilitar\\s+(?P<target>[a-z0-9._-]+)\\b",
+        "\\binhabilita\\s+(?P<target>[a-z0-9._-]+)\\b",
+        "\\binabhilita\\s+a\\s+(?P<target>[a-z0-9._-]+)\\b",
+        "\\binabhilita\\s+al\\s+usuario\\s+(?P<target>[a-z0-9._-]+)\\b",
+        "\\binabhilitar\\s+(?:al\\s+)?usuario\\s+(?P<target>[a-z0-9._-]+)\\b",
+        "\\binabhilitar\\s+(?P<target>[a-z0-9._-]+)\\b",
+        "\\bdeshabilita\\s+(?:a\\s+|al\\s+usuario\\s+)?(?P<target>[a-z0-9._-]+)\\b",
+        "\\bdeshabilitar\\s+(?:al\\s+)?usuario\\s+(?P<target>[a-z0-9._-]+)\\b",
+        "\\bdeshabilitar\\s+(?P<target>[a-z0-9._-]+)\\b",
+        "\\bdesactiva\\s+(?:a\\s+|al\\s+usuario\\s+)?(?P<target>[a-z0-9._-]+)\\b",
+        "\\bdesactivar\\s+(?:al\\s+)?usuario\\s+(?P<target>[a-z0-9._-]+)\\b",
+        "\\bdesactivar\\s+(?P<target>[a-z0-9._-]+)\\b",
+        "\\bdisableuser\\s*:\\s*(?P<target>[a-z0-9._-]+)\\b",
+        "\\bdisableuser\\s+(?P<target>[a-z0-9._-]+)\\b"
+      ],
+      "observation_template": "disableuser:{target}",
+      "success_title": "Tarea especial de inhabilitar usuario",
+      "case_subject_prefix": "DISABLE_USER",
+      "case_status": "disable_user_task",
+      "assignment_login_usuario": "cvalle",
+      "assignment_ciudad": "Guayaquil",
+      "assignment_departamento": "Seguridad Logica"
+    },
+    {
+      "key": "reset_token",
+      "enabled": true,
+      "task_id": 12440,
+      "asset_label": "usuario token",
+      "trigger_patterns": [
+        "\\bresetear\\s+token\\s+del\\s+usuario\\s+(?P<target>[a-z0-9._-]+)\\b",
+        "\\bresetear\\s+token\\s+de\\s+(?P<target>[a-z0-9._-]+)\\b",
+        "\\breinicia(?:r)?\\s+token\\s+del\\s+usuario\\s+(?P<target>[a-z0-9._-]+)\\b",
+        "\\bresetear\\s+token\\s+(?P<target>[a-z0-9._-]+)\\b",
+        "\\breiniciar\\s+token\\s+(?P<target>[a-z0-9._-]+)\\b",
+        "\\bresettoken\\s*:\\s*(?P<target>[a-z0-9._-]+)\\b",
+        "\\bresettoken\\s+(?P<target>[a-z0-9._-]+)\\b"
+      ],
+      "observation_template": "resettoken:{target}",
+      "success_title": "Tarea especial de resetear token",
+      "case_subject_prefix": "RESET_TOKEN",
+      "case_status": "reset_token_task",
+      "assignment_login_usuario": "cvalle",
+      "assignment_ciudad": "Guayaquil",
+      "assignment_departamento": "Seguridad Logica"
+    },
+    {
+      "key": "vpn_groups",
+      "enabled": true,
+      "task_id": 12474,
+      "asset_label": "usuario vpn",
+      "trigger_patterns": [
+        "^\\s*perfil\\s+del\\s+usuario\\s+(?P<target>[a-z0-9._-]+)\\s*$",
+        "^\\s*perfil\\s+usuario\\s+(?P<target>[a-z0-9._-]+)\\s*$",
+        "^\\s*perfil\\s+(?P<target>[a-z0-9._-]+)\\s*$",
+        "^\\s*(?:ver|consulta(?:r)?|revisa(?:r)?)\\s+perfil\\s+(?:del\\s+usuario\\s+)?(?P<target>[a-z0-9._-]+)\\s*$",
+        "^\\s*vpngroups\\s*:\\s*(?P<target>[a-z0-9._-]+)\\s*$",
+        "^\\s*vpngroups\\s+(?P<target>[a-z0-9._-]+)\\s*$"
+      ],
+      "observation_template": "vpngroups:{target}",
+      "success_title": "Tarea especial de perfil VPN",
+      "case_subject_prefix": "VPN_GROUPS",
+      "case_status": "vpn_groups_task",
+      "assignment_login_usuario": "cvalle",
+      "assignment_ciudad": "Guayaquil",
+      "assignment_departamento": "Seguridad Logica"
+    },
+    {
+      "key": "assign_vpn_profile",
+      "enabled": true,
+      "task_id": 12436,
+      "asset_label": "usuario vpn",
+      "trigger_patterns": [
+        "\\basignar\\s+perfil\\s+vpn\\s+(?P<target>[a-z0-9._-]+)\\b"
+      ],
+      "observation_template": "addtovpn:{target}:{profile}",
+      "success_title": "Tarea especial de asignar perfil VPN",
+      "case_subject_prefix": "ASSIGN_VPN_PROFILE",
+      "case_status": "assign_vpn_profile_task",
+      "assignment_login_usuario": "cvalle",
+      "assignment_ciudad": "Guayaquil",
+      "assignment_departamento": "Seguridad Logica"
+    },
+    {
+      "key": "assign_lan_profile",
+      "enabled": true,
+      "task_id": 12436,
+      "asset_label": "usuario lan",
+      "trigger_patterns": [
+        "\\basignar\\s+perfil\\s+lan\\s+(?P<target>[a-z0-9._-]+)\\b"
+      ],
+      "observation_template": "addtovpn:{target}:{profile}",
+      "success_title": "Tarea especial de asignar perfil LAN",
+      "case_subject_prefix": "ASSIGN_LAN_PROFILE",
+      "case_status": "assign_lan_profile_task",
+      "assignment_login_usuario": "cvalle",
+      "assignment_ciudad": "Guayaquil",
+      "assignment_departamento": "Seguridad Logica"
+    },
+    {
+      "key": "remove_vpn_profile",
+      "enabled": true,
+      "task_id": 12437,
+      "asset_label": "usuario vpn",
+      "trigger_patterns": [
+        "\\bretirar\\s+perfil\\s+vpn\\s+(?P<target>[a-z0-9._-]+)\\b",
+        "\\bquitar\\s+perfil\\s+vpn\\s+(?P<target>[a-z0-9._-]+)\\b",
+        "\\bremover\\s+perfil\\s+vpn\\s+(?P<target>[a-z0-9._-]+)\\b",
+        "\\bremovefromvpn\\s*:\\s*(?P<target>[a-z0-9._-]+)\\b"
+      ],
+      "observation_template": "removefromvpn:{target}:{profile}",
+      "success_title": "Tarea especial de retirar perfil VPN",
+      "case_subject_prefix": "REMOVE_VPN_PROFILE",
+      "case_status": "remove_vpn_profile_task",
+      "assignment_login_usuario": "cvalle",
+      "assignment_ciudad": "Guayaquil",
+      "assignment_departamento": "Seguridad Logica"
+    },
+    {
+      "key": "remove_lan_profile",
+      "enabled": true,
+      "task_id": 12437,
+      "asset_label": "usuario lan",
+      "trigger_patterns": [
+        "\\bretirar\\s+perfil\\s+lan\\s+(?P<target>[a-z0-9._-]+)\\b",
+        "\\bquitar\\s+perfil\\s+lan\\s+(?P<target>[a-z0-9._-]+)\\b",
+        "\\bremover\\s+perfil\\s+lan\\s+(?P<target>[a-z0-9._-]+)\\b",
+        "\\bremovefromvpn\\s*:\\s*(?P<target>[a-z0-9._-]+)\\b"
+      ],
+      "observation_template": "removefromvpn:{target}:{profile}",
+      "success_title": "Tarea especial de retirar perfil LAN",
+      "case_subject_prefix": "REMOVE_LAN_PROFILE",
+      "case_status": "remove_lan_profile_task",
+      "assignment_login_usuario": "cvalle",
+      "assignment_ciudad": "Guayaquil",
+      "assignment_departamento": "Seguridad Logica"
+    },
+    {
+      "key": "reset_mfa",
+      "enabled": false,
+      "task_id": 0,
+      "asset_label": "usuario mfa",
+      "trigger_patterns": [
+        "\\breset(?:ear)?\\s+mfa\\s+(?:del\\s+)?usuario\\s+(?P<target>[a-z0-9._-]+)\\b",
+        "\\breinicia(?:r)?\\s+mfa\\s+(?:del\\s+)?usuario\\s+(?P<target>[a-z0-9._-]+)\\b"
+      ],
+      "observation_template": "resetmfa:{target}",
+      "success_title": "Tarea especial de reset de MFA",
+      "case_subject_prefix": "RESET_MFA",
+      "case_status": "reset_mfa_task",
+      "assignment_login_usuario": "",
+      "assignment_ciudad": "",
+      "assignment_departamento": ""
+    },
+    {
+      "key": "reset_vpn",
+      "enabled": false,
+      "task_id": 0,
+      "asset_label": "usuario vpn",
+      "trigger_patterns": [
+        "\\breset(?:ear)?\\s+vpn\\s+(?:del\\s+)?usuario\\s+(?P<target>[a-z0-9._-]+)\\b",
+        "\\breinicia(?:r)?\\s+vpn\\s+(?:del\\s+)?usuario\\s+(?P<target>[a-z0-9._-]+)\\b"
+      ],
+      "observation_template": "resetvpn:{target}",
+      "success_title": "Tarea especial de reset de VPN",
+      "case_subject_prefix": "RESET_VPN",
+      "case_status": "reset_vpn_task",
+      "assignment_login_usuario": "",
+      "assignment_ciudad": "",
+      "assignment_departamento": ""
+    }
+  ]
+}

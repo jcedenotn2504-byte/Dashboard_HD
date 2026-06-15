@@ -1,0 +1,71 @@
+services:
+  dashboard:
+    build:
+      context: .
+    image: dashboard-hd:local
+    container_name: dashboard-hd
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DB_HOST: ${COMPOSE_DB_HOST:-postgres}
+      DB_PORT: 5432
+      DB_USER: ${DB_USER:-dashboard}
+      DB_PASSWORD: ${DB_PASSWORD:-dashboard}
+      DB_NAME: ${DB_NAME:-dashboard_hd}
+      TASKS_API_REQUIRE_USER_TOKEN: ${TASKS_API_REQUIRE_USER_TOKEN:-true}
+      REPAIR_API_REQUIRE_USER_TOKEN: ${REPAIR_API_REQUIRE_USER_TOKEN:-true}
+      ADMIN_SPECIAL_TASKS_USE_REQUESTER_TOKEN: ${ADMIN_SPECIAL_TASKS_USE_REQUESTER_TOKEN:-true}
+      REPAIR_ENABLE_USER_TASK_ID: ${REPAIR_ENABLE_USER_TASK_ID:-14581}
+      REPAIR_ASSIGN_TOKEN_TASK_ID: ${REPAIR_ASSIGN_TOKEN_TASK_ID:-12438}
+      REPAIR_RESET_TOKEN_TASK_ID: ${REPAIR_RESET_TOKEN_TASK_ID:-12440}
+      REPAIR_REMOVE_TOKEN_TASK_ID: ${REPAIR_REMOVE_TOKEN_TASK_ID:-12439}
+      REPAIR_REMOVE_VPN_PROFILE_TASK_ID: ${REPAIR_REMOVE_VPN_PROFILE_TASK_ID:-12437}
+      REPAIR_REMOVE_LAN_PROFILE_TASK_ID: ${REPAIR_REMOVE_LAN_PROFILE_TASK_ID:-12437}
+      PUERTOS_PYTHON_BIN: /opt/venv/bin/python
+      POWERSHELL_BIN: pwsh
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    volumes:
+      - dashboard-data:/app/data
+      - dashboard-uploads:/app/uploads
+      - dashboard-generated:/app/generated-informes
+      - dashboard-logs:/app/logs
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - node -e "require('http').get('http://127.0.0.1:3000/healthz',res=>process.exit(res.statusCode<500?0:1)).on('error',()=>process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: dashboard-hd-postgres
+    environment:
+      POSTGRES_USER: ${DB_USER:-dashboard}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-dashboard}
+      POSTGRES_DB: ${DB_NAME:-dashboard_hd}
+    ports:
+      - "${DB_PUBLIC_PORT:-5433}:5432"
+    volumes:
+      - dashboard-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  dashboard-data:
+  dashboard-uploads:
+  dashboard-generated:
+  dashboard-logs:
+  dashboard-postgres:

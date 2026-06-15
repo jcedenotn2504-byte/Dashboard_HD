@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Links de interés | SKYNET</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: #f2f7f4;
+    color: #071c18;
+}
+.page {
+    width: min(1100px, 100%);
+    margin: 0 auto;
+    padding: 24px;
+}
+.panel {
+    background: #ffffff;
+    border: 1px solid #dbe8e1;
+    border-radius: 8px;
+    padding: 22px;
+    box-shadow: 0 14px 28px rgba(13, 51, 38, 0.08);
+}
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+h1 {
+    margin: 0;
+    font-size: 1.7rem;
+}
+.back-link {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    padding: 0 14px;
+    border-radius: 8px;
+    background: #082d20;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 800;
+}
+.status {
+    margin: 0 0 16px;
+    padding: 10px 12px;
+    border-radius: 999px;
+    background: #e7f4ed;
+    color: #1b5a42;
+    width: fit-content;
+    font-weight: 800;
+}
+.link-list {
+    display: grid;
+    gap: 10px;
+}
+.link-item {
+    display: grid;
+    grid-template-columns: minmax(160px, 0.35fr) minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: center;
+    padding: 12px;
+    border: 1px solid #dbe8e1;
+    border-radius: 8px;
+    background: #ffffff;
+}
+.link-item strong,
+.link-item span,
+.link-item a {
+    overflow-wrap: anywhere;
+}
+.link-item a {
+    color: #0b5d45;
+    font-weight: 800;
+}
+.tag {
+    border-radius: 999px;
+    background: #edf2f7;
+    color: #334155;
+    padding: 5px 9px;
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+code {
+    background: #edf2f7;
+    padding: 2px 6px;
+    border-radius: 6px;
+}
+@media (max-width: 700px) {
+    .page { padding: 14px; }
+    .topbar,
+    .link-item { grid-template-columns: 1fr; display: grid; align-items: stretch; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+<section class="panel">
+<div class="topbar">
+<h1>Links de interés</h1>
+<a class="back-link" href="index.html">Volver</a>
+</div>
+<p id="status" class="status">Cargando links...</p>
+<div id="linkList" class="link-list"></div>
+</section>
+</main>
+<script>
+function escapeHtml(value) {
+    return String(value || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+async function cargarLinks() {
+    const status = document.getElementById("status");
+    const linkList = document.getElementById("linkList");
+
+    try {
+        const response = await fetch("/api/links-interes", { cache: "no-store" });
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.msg || "No se pudieron cargar los links.");
+        }
+
+        if (!Array.isArray(data.links) || data.links.length === 0) {
+            status.textContent = "Agrega links en " + data.archivo + " usando: Nombre | URL | Categoría.";
+            linkList.innerHTML = "";
+            return;
+        }
+
+        status.textContent = "Links visibles: " + data.total + ". Archivo: " + data.archivo + ".";
+        linkList.innerHTML = data.links.map((link) => (
+            '<article class="link-item">' +
+            '<strong>' + escapeHtml(link.nombre) + '</strong>' +
+            '<a href="' + escapeHtml(link.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(link.url) + '</a>' +
+            '<span class="tag">' + escapeHtml(link.categoria) + '</span>' +
+            '</article>'
+        )).join("");
+    } catch (error) {
+        status.textContent = error.message;
+        linkList.innerHTML = "";
+    }
+}
+
+document.addEventListener("DOMContentLoaded", cargarLinks);
+</script>
+</body>
+</html>

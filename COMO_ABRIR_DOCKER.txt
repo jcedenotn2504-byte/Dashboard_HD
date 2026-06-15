@@ -1,0 +1,120 @@
+COMO ABRIR EL DASHBOARD CON DOCKER
+==================================
+
+FORMA 1: DESDE DOCKER DESKTOP
+-----------------------------
+
+1. Abre Docker Desktop.
+2. Ve a la seccion Containers.
+3. Busca el proyecto o grupo llamado:
+
+   dashboard_hd
+
+4. Presiona Play / Start.
+5. Abre el navegador en:
+
+   http://localhost:3000
+
+
+FORMA 2: DESDE TERMINAL / POWERSHELL
+------------------------------------
+
+1. Abre PowerShell.
+2. Entra a la carpeta del proyecto:
+
+   cd C:\Users\jcedeno\Desktop\Dashboard_HD
+
+3. Levanta el proyecto:
+
+   docker compose up -d --build
+
+4. Abre el navegador en:
+
+   http://localhost:3000
+
+
+FORMA 3: CON KUBERNETES
+-----------------------
+
+1. Activa Kubernetes en Docker Desktop o selecciona tu contexto:
+
+   kubectl config get-contexts
+   kubectl config use-context docker-desktop
+
+2. Entra a la carpeta del proyecto:
+
+   cd C:\Users\jcedeno\Desktop\Dashboard_HD
+
+3. Despliega:
+
+   .\scripts\deploy_k8s.ps1
+
+4. Abre el dashboard desde otra PC de la oficina con:
+
+   http://IP_DEL_SERVIDOR:30080
+
+Si Docker Desktop no publica ese puerto, deja corriendo:
+
+   kubectl port-forward --address 0.0.0.0 -n dashboard-hd svc/dashboard-hd 3000:80
+
+Y usa:
+
+   http://IP_DEL_SERVIDOR:3000
+
+Si otra PC no puede abrir el enlace, revisa Firewall de Windows y permite
+entrada TCP en perfiles Domain/Private para:
+
+   3000  (dashboard local / port-forward)
+   30080 (Kubernetes NodePort)
+
+
+COMO VERIFICAR QUE ESTA CORRIENDO
+---------------------------------
+
+Desde PowerShell:
+
+   docker compose ps
+
+Tambien puedes probar:
+
+   http://localhost:3000/healthz
+
+Debe responder:
+
+   {"ok":true}
+
+
+COMO PARARLO
+------------
+
+Desde Docker Desktop:
+
+1. Ve a Containers.
+2. Busca dashboard_hd.
+3. Presiona Stop.
+
+Desde PowerShell:
+
+   cd C:\Users\jcedeno\Desktop\Dashboard_HD
+   docker compose down
+
+Si solo quieres apagar sin borrar contenedores:
+
+   docker compose stop
+
+
+NOTAS
+-----
+
+- El dashboard abre en:
+
+  http://localhost:3000
+
+- PostgreSQL queda expuesto en:
+
+  localhost:5433
+
+- Normalmente solo necesitas abrir el dashboard en localhost:3000.
+- Para cambios de codigo o .env, vuelve a encender con:
+
+  docker compose up -d --build

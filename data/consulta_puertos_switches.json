@@ -1,0 +1,60 @@
+{
+  "ubicaciones": [
+    {
+      "codigo": "GYE",
+      "nombre": "Guayaquil",
+      "switches": [
+        {
+          "nombre": "Switch ACEITUNOSUIO_SW1",
+          "ip": "172.31.2.98"
+        },
+        {
+          "nombre": "Switch P1_SUR2UIO_SW1",
+          "ip": "172.31.2.90"
+        }
+      ]
+    },
+    {
+      "codigo": "UIO",
+      "nombre": "Quito",
+      "switches": [
+        {
+          "nombre": "Switch GOSEAL",
+          "ip": "172.31.105.2"
+        },
+        {
+          "nombre": "Switch PA_MARIANAS_SW1",
+          "ip": "172.31.2.36"
+        }
+      ]
+    },
+    {
+      "codigo": "R1",
+      "nombre": "Regional 1",
+      "switches": [
+        {
+          "nombre": "Switch ESMERALDAS",
+          "ip": "172.31.173.2"
+        },
+        {
+          "nombre": "Switch AMBATO",
+          "ip": "172.31.132.2"
+        }
+      ]
+    },
+    {
+      "codigo": "R2",
+      "nombre": "Regional 2",
+      "switches": [
+        {
+          "nombre": "Switch IBARRA",
+          "ip": "172.31.156.2"
+        },
+        {
+          "nombre": "Switch SANTO DOMINGO",
+          "ip": "172.31.148.2"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,852 @@
+[
+  {
+    "id": 1778243241583,
+    "employee_code": null,
+    "subject": "[VPN_GROUPS] jcedeno",
+    "description": "vpngroups:jcedeno",
+    "external_case_id": "156428305",
+    "status": "vpn_groups_task",
+    "created_at": "2026-05-08T12:27:21.583Z",
+    "requester_id": "erayo"
+  },
+  {
+    "id": 1778243596461,
+    "employee_code": null,
+    "subject": "[VPN_GROUPS] jcmoralesc",
+    "description": "vpngroups:jcmoralesc",
+    "external_case_id": "156428465",
+    "status": "vpn_groups_task",
+    "created_at": "2026-05-08T12:33:16.461Z",
+    "requester_id": "erayo"
+  },
+  {
+    "id": 1778243754576,
+    "employee_code": null,
+    "subject": "[ENABLE_USER] jcedeno",
+    "description": "enableuser:jcedeno",
+    "external_case_id": "156428530",
+    "status": "enable_user_task",
+    "created_at": "2026-05-08T12:35:54.576Z",
+    "requester_id": "erayo"
+  },
+  {
+    "id": 1778244233527,
+    "employee_code": null,
+    "subject": "[RESET_TOKEN] gidrovo",
+    "description": "resettoken:gidrovo",
+    "external_case_id": "156428815",
+    "status": "reset_token_task",
+    "created_at": "2026-05-08T12:43:53.527Z",
+    "requester_id": "erayo"
+  },
+  {
+    "id": 1778244600295,
+    "employee_code": null,
+    "subject": "[VPN_GROUPS] lperez",
+    "description": "vpngroups:lperez",
+    "external_case_id": "156429012",
+    "status": "vpn_groups_task",
+    "created_at": "2026-05-08T12:50:00.295Z",
+    "requester_id": "erayo"
+  },
+  {
+    "id": 1778245411334,
+    "employee_code": null,
+    "subject": "[VPN_GROUPS] erayo",
+    "description": "vpngroups:erayo",
+    "external_case_id": "156429552",
+    "status": "vpn_groups_task",
+    "created_at": "2026-05-08T13:03:31.334Z",
+    "requester_id": "erayo"
+  },
+  {
+    "id": 1778249689927,
+    "employee_code": null,
+    "subject": "[ENABLE_USER] jcedeno",
+    "description": "enableuser:jcedeno",
+    "external_case_id": "156434458",
+    "status": "enable_user_task",
+    "created_at": "2026-05-08T14:14:49.927Z",
+    "requester_id": "erayo"
+  },
+  {
+    "id": 1778265235525,
+    "employee_code": null,
+    "subject": "[VPN_GROUPS] jcedeno",
+    "description": "vpngroups:jcedeno",
+    "external_case_id": "156465653",
+    "status": "vpn_groups_task",
+    "created_at": "2026-05-08T18:33:55.525Z",
+    "requester_id": "jcedeno"
+  },
+  {
+    "id": 1778265250278,
+    "employee_code": null,
+    "subject": "[UNLOCK_USER] jcedeno",
+    "description": "desbloquear:jcedeno",
+    "external_case_id": "156465692",
+    "status": "unlock_user_task",
+    "created_at": "2026-05-08T18:34:10.278Z",
+    "requester_id": "jcedeno"
+  },
+  {
+    "id": 1778265305813,
+    "employee_code": null,
+    "subject": "[ENABLE_USER] jcedeno",
+    "description": "enableuser:jcedeno",
+    "external_case_id": "156465765",
+    "status": "enable_user_task",
+    "created_at": "2026-05-08T18:35:05.813Z",
+    "requester_id": "jcedeno"
+  },
+  {
+    "id": 1778266111032,
+    "employee_code": null,
+    "subject": "[UNLOCK_USER] jcedeno",
+    "description": "desbloquear:jcedeno",
+    "external_case_id": "156467344",
+    "status": "unlock_user_task",
+    "created_at": "2026-05-08T18:48:31.032Z",
+    "requester_id": "jcedeno"
+  },
+  {
+    "id": 1778266159680,
+    "employee_code": null,
+    "subject": "[UNLOCK_USER] jcedeno",
+    "description": "desbloquear:jcedeno",
+    "external_case_id": "156467427",
+    "status": "unlock_user_task",
+    "created_at": "2026-05-08T18:49:19.680Z",
+    "requester_id": "jcedeno"
+  },
+  {
+    "id": 1778267010370,
+    "employee_code": null,
+    "subject": "[UNLOCK_USER] jcedeno",
+    "description": "unlockuser:jcedeno",
+    "external_case_id": "156469013",
+    "status": "unlock_user_task",
+    "created_at": "2026-05-08T19:03:30.370Z",
+    "requester_id": "jcedeno"
+  },
+  {
+    "id": 1778273944309,
+    "employee_code": null,
+    "subject": "[VPN_GROUPS] jcedeno",
+    "description": "vpngroups:jcedeno",
+    "external_case_id": "156483841",
+    "status": "vpn_groups_task",
+    "created_at": "2026-05-08T20:59:04.309Z",
+    "requester_id": "jagracia"
+  },
+  {
+    "id": 1778504007932,
+    "employee_code": null,
+    "subject": "[UNLOCK_USER] jcedeno",
+    "description": "unlockuser:jcedeno",
+    "external_case_id": "156569269",
+    "status": "unlock_user_task",
+    "created_at": "2026-05-11T12:53:27.932Z",
+    "requester_id": "dashboard"
+  },
+  {
+    "id": 1778505181483,
+    "employee_code": null,
+    "subject": "[ASSIGN_VPN_PROFILE] opu / VPN_TN_OPERACIONESURBANAS_4 / jcedeno",
+    "description": "vpnprofile:opu:vpn_tn_operacionesurbanas_4:jcedeno",
+    "external_case_id": "156570147",
+    "status": "assign_vpn_profile_task",
+    "created_at": "2026-05-11T13:13:01.483Z",
+    "requester_id": "dashboard"
+  },
+  {
+    "id": 1778507535544,
+    "employee_code": null,
+    "subject": "[ASSIGN_VPN_PROFILE] opu / VPN_TN_OPERACIONESURBANAS_4 / jcedeno",
+    "description": "addtovpn:jcedeno:vpn_tn_operacionesurbanas_4",
+    "external_case_id": "156572734",
+    "status": "assign_vpn_profile_task",
+    "created_at": "2026-05-11T13:52:15.544Z",
+    "requester_id": "dashboard"
+  },
+  {
+    "id": 1778508267522,
+    "employee_code": null,
+    "subject": "[ASSIGN_VPN_PROFILE] opu / VPN_TN_OPERACIONESURBANAS_4 / jcedeno",
+    "description": "addtovpn:jcedeno:vpn_tn_operacionesurbanas_4",
+    "external_case_id": "156573753",
+    "status": "assign_vpn_profile_task",
+    "created_at": "2026-05-11T14:04:27.522Z",
+    "requester_id": "dashboard"
+  },
+  {
+    "id": 1778508358301,
+    "employee_code": null,
+    "subject": "[ASSIGN_VPN_PROFILE] opu / VPN_TN_OPERACIONESURBANAS_4 / jcedeno",
+    "description": "addtovpn:jcedeno:VPN_TN_OPERACIONESURBANAS_4",
+    "external_case_id": "156573880",
+    "status": "assign_vpn_profile_task",
+    "created_at": "2026-05-11T14:05:58.301Z",
+    "requester_id": "dashboard"
+  },
+  {
+    "id": 1778509032464,
+    "employee_code": null,
+    "subject": "[UNLOCK_USER] jcedeno",
+    "description": "desbloquear:jcedeno",
+    "external_case_id": "156574977",
+    "status": "unlock_user_task",
+    "created_at": "2026-05-11T14:17:12.464Z",
+    "requester_id": "dashboard"
+  },
+  {
+    "id": 1778509222430,
+    "employee_code": null,
+    "subject": "[UNLOCK_USER] jcedeno",
+    "description": "unlockuser:jcedeno",
+    "external_case_id": "156575277",
+    "status": "unlock_user_task",
+    "created_at": "2026-05-11T14:20:22.430Z",
+    "requester_id": "dashboard"
+  },
+  {
+    "id": 1778509235376,
+    "employee_code": null,
+    "subject": "[VPN_GROUPS] jcedeno",
+    "description": "vpngroups:jcedeno",
+    "external_case_id": "156575292",
+    "status": "vpn_groups_task",
+    "created_at": "2026-05-11T14:20:35.376Z",
+    "requester_id": "dashboard"
+  },
+  {
+    "id": 1778509257030,
+    "employee_code": null,
+    "subject": "[ENABLE_USER] jcedeno",
+    "description": "enableuser:jcedeno",
+    "external_case_id": "156575310",
+    "status": "enable_user_task",
+    "created_at": "2026-05-11T14:20:57.030Z",
+    "requester_id": "dashboard"
+  },
+  {
+    "id": 1778509272730,
+    "employee_code": null,
+    "subject": "[RESET_TOKEN] jcedeno",
+    "description": "resettoken:jcedeno",
+    "external_case_id": "156575347",
+    "status": "reset_token_task",
+    "created_at": "2026-05-11T14:21:12.730Z",
+    "requester_id": "dashboard"
+  },
+  {
+    "id": 1778511463341,
+    "employee_code": null,
+    "subject": "[VPN_GROUPS] wluna",
+    "description": "vpngroups:wluna",
+    "external_case_id": "156579539",
+    "status": "vpn_groups_task",
+    "created_at": "2026-05-11T14:57:43.341Z",
+    "requester_id": "lperez"
+  },
+  {
+    "id": 1778511487820,
+    "employee_code": null,
+    "subject": "[ENABLE_USER] wluna",
+    "description": "enableuser:wluna",
+    "external_case_id": "156579562",
+    "status": "enable_user_task",
+    "created_at": "2026-05-11T14:58:07.820Z",
+    "requester_id": "lperez"
+  },
+  {
+    "id": 1778511491244,
+    "employee_code": null,
+    "subject": "[UNLOCK_USER] wluna",
+    "description": "unlockuser:wluna",
+    "external_case_id": "156579597",
+    "status": "unlock_user_task",
+    "created_at": "2026-05-11T14:58:11.244Z",
+    "requester_id": "lperez"
+  },
+  {
+    "id": 1778511673858,
+    "employee_code": null,
+    "subject": "[ASSIGN_TOKEN] wluna",
+    "description": "addtoken:wluna",
+    "external_case_id": "156579918",
+    "status": "assign_token_task",
+    "created_at": "2026-05-11T15:01:13.858Z",
+    "requester_id": "lperez"
+  },
+  {
+    "id": 1778511694891,
+    "employee_code": null,
+    "subject": "[RESET_TOKEN] wluna",
+    "description": "resettoken:wluna",
+    "external_case_id": "156579966",
+    "status": "reset_token_task",
+    "created_at": "2026-05-11T15:01:34.891Z",
+    "requester_id": "lperez"
+  },
+  {
+    "id": 1778526582915,
+    "employee_code": null,
+    "subject": "[VPN_GROUPS] echuva",
+    "description": "vpngroups:echuva",
+    "external_case_id": "156611471",
+    "status": "vpn_groups_task",
+    "created_at": "2026-05-11T19:09:42.915Z",
+    "requester_id": "dashboard"
+  },
+  {
+    "id": 1778528791050,
+    "employee_code": null,
+    "subject": "[UNLOCK_USER] jcedeno",
+    "description": "unlockuser:jcedeno",
+    "external_case_id": "156616006",
+    "status": "unlock_user_task",
+    "created_at": "2026-05-11T19:46:31.050Z",
+    "requester_id": "jcmoralesc"
+  },
+  {
+    "id": 1778532430701,
+    "employee_code": null,
+    "subject": "[VPN_GROUPS] lmediavilla",
+    "description": "vpngroups:lmediavilla",
+    "external_case_id": "156623259",
+    "status": "vpn_groups_task",
+    "created_at": "2026-05-11T20:47:10.700Z",
+    "requester_id": "dashboard"
+  },
+  {
+    "id": 1778532531681,
+    "employee_code": null,
+    "subject": "[VPN_GROUPS] jquinapanta",
+    "description": "vpngroups:jquinapanta",
+    "external_case_id": "156623473",
+    "status": "vpn_groups_task",
+    "created_at": "2026-05-11T20:48:51.681Z",
+    "requester_id": "dashboard"
+  },
+  {
+    "id": 1778532576388,
+    "employee_code": null,
+    "subject": "[ASSIGN_VPN_PROFILE] gis / VPN_TN_GIS_1 / lmediavilla",
+    "description": "addtovpn:lmediavilla:VPN_TN_GIS_1",
+    "external_case_id": "156623564",
+    "status": "assign_vpn_profile_task",
+    "created_at": "2026-05-11T20:49:36.388Z",
+    "requester_id": "dashboard"
+  },
+  {
+    "id": 1778532590775,
+    "employee_code": null,
+    "subject": "[VPN_GROUPS] lmediavilla",
+    "description": "vpngroups:lmediavilla",
+    "external_case_id": "156623618",
+    "status": "vpn_groups_task",
+    "created_at": "2026-05-11T20:49:50.775Z",
+    "requester_id": "dashboard"
+  },
+  {
+    "id": 1778615797037,
+    "employee_code": null,
+    "subject": "[ASSIGN_VPN_PROFILE] gis / VPN_TN_GIS_1 / dvalenzuela",
+    "description": "addtovpn:dvalenzuela:VPN_TN_GIS_1",
+    "external_case_id": "156696859",
+    "status": "assign_vpn_profile_task",
+    "created_at": "2026-05-12T19:56:37.037Z",
+    "requester_id": "dashboard"
+  },
+  {
+    "id": 1778616917303,
+    "employee_code": null,
+    "subject": "[VPN_GROUPS] ecabrera",
+    "description": "vpngroups:ecabrera",
+    "external_case_id": "156699282",
+    "status": "vpn_groups_task",
+    "created_at": "2026-05-12T20:15:17.303Z",
+    "requester_id": "dashboard"
+  },
+  {
+    "id": 1778689010138,
+    "requester_id": "dashboard",
+    "employee_code": null,
+    "subject": "[UNLOCK_USER] kbarrezueta",
+    "description": "unlockuser:kbarrezueta",
+    "external_case_id": "156752704",
+    "status": "unlock_user_task",
+    "created_at": "2026-05-13T16:16:50.138Z"
+  },
+  {
+    "id": 1778689245124,
+    "requester_id": "dashboard",
+    "employee_code": null,
+    "subject": "[ENABLE_USER] kbarrezueta",
+    "description": "enableuser:kbarrezueta",
+    "external_case_id": "156753196",
+    "status": "enable_user_task",
+    "created_at": "2026-05-13T16:20:45.124Z"
+  },
+  {
+    "id": 1778704604419,
+    "requester_id": "dsalguero",
+    "employee_code": null,
+    "subject": "[VPN_GROUPS] jcedeno",
+    "description": "vpngroups:jcedeno",
+    "external_case_id": "156785506",
+    "status": "vpn_groups_task",
+    "created_at": "2026-05-13T20:36:44.419Z"
+  },
+  {
+    "id": 1778762929511,
+    "requester_id": "pvillegas",
+    "employee_code": null,
+    "subject": "[VPN_GROUPS] pvillegas",
+    "description": "vpngroups:pvillegas",
+    "external_case_id": "156814259",
+    "status": "vpn_groups_task",
+    "created_at": "2026-05-14T12:48:49.511Z"
+  },
+  {
+    "id": 1778770460117,
+    "requester_id": "jcmoralesc",
+    "employee_code": null,
+    "subject": "[VPN_GROUPS] jcnavarro",
+    "description": "vpngroups:jcnavarro",
+    "external_case_id": "156823592",
+    "status": "vpn_groups_task",
+    "created_at": "2026-05-14T14:54:20.117Z"
+  },
+  {
+    "id": 1778782624550,
+    "requester_id": "dashboard",
+    "employee_code": null,
+    "subject": "[VPN_GROUPS] jrramon",
+    "description": "vpngroups:jrramon",
+    "external_case_id": "156847599",
+    "status": "vpn_groups_task",
+    "created_at": "2026-05-14T18:17:04.550Z"
+  },
+  {
+    "id": 1778782662741,
+    "requester_id": "dashboard",
+    "employee_code": null,
+    "subject": "[UNLOCK_USER] jrramon",
+    "description": "unlockuser:jrramon",
+    "external_case_id": "156847637",
+    "status": "unlock_user_task",
+    "created_at": "2026-05-14T18:17:42.740Z"
+  },
+  {
+    "id": 1778782692533,
+    "requester_id": "dashboard",
+    "employee_code": null,
+    "subject": "[ENABLE_USER] jrramon",
+    "description": "enableuser:jrramon",
+    "external_case_id": "156847691",
+    "status": "enable_user_task",
+    "created_at": "2026-05-14T18:18:12.533Z"
+  },
+  {
+    "id": 1778848283994,
+    "requester_id": "dashboard",
+    "employee_code": null,
+    "subject": "[UNLOCK_USER] srojas",
+    "description": "unlockuser:srojas",
+    "external_case_id": "156896091",
+    "status": "unlock_user_task",
+    "created_at": "2026-05-15T12:31:23.994Z"
+  },
+  {
+    "id": 1778848315090,
+    "requester_id": "dashboard",
+    "employee_code": null,
+    "subject": "[ENABLE_USER] srojas",
+    "description": "enableuser:srojas",
+    "external_case_id": "156896113",
+    "status": "enable_user_task",
+    "created_at": "2026-05-15T12:31:55.090Z"
+  },
+  {
+    "id": 1778848332975,
+    "requester_id": "dashboard",
+    "employee_code": null,
+    "subject": "[VPN_GROUPS] srojas",
+    "description": "vpngroups:srojas",
+    "external_case_id": "156896114",
+    "status": "vpn_groups_task",
+    "created_at": "2026-05-15T12:32:12.975Z"
+  },
+  {
+    "id": 1778858288446,
+    "requester_id": "dashboard",
+    "employee_code": null,
+    "subject": "[UNLOCK_USER] dvrodriguez",
+    "description": "unlockuser:dvrodriguez",
+    "external_case_id": "156908112",
+    "status": "unlock_user_task",
+    "created_at": "2026-05-15T15:18:08.446Z"
+  },
+  {
+    "id": 1779889450612,
+    "requester_id": "jcedeno",
+    "employee_code": null,
+    "subject": "[VPN_GROUPS] jcedeno",
+    "description": "vpngroups:jcedeno",
+    "external_case_id": "157611283",
+    "status": "vpn_groups_task",
+    "created_at": "2026-05-27T13:44:10.612Z"
+  },
+  {
+    "id": 1779972591657,
+    "requester_id": "jcedeno",
+    "employee_code": null,
+    "subject": "[UNLOCK_USER] lloza",
+    "description": "unlockuser:lloza",
+    "external_case_id": "157690344",
+    "status": "unlock_user_task",
+    "created_at": "2026-05-28T12:49:51.657Z"
+  },
+  {
+    "id": 1779974396074,
+    "requester_id": "pvillegas",
+    "employee_code": null,
+    "subject": "[VPN_GROUPS] erayo",
+    "description": "vpngroups:erayo",
+    "external_case_id": "157691598",
+    "status": "vpn_groups_task",
+    "created_at": "2026-05-28T13:19:56.074Z"
+  },
+  {
+    "id": 1779975823939,
+    "requester_id": "mlomas",
+    "employee_code": null,
+    "subject": "[VPN_GROUPS] jcmoralesc",
+    "description": "vpngroups:jcmoralesc",
+    "external_case_id": "157693229",
+    "status": "vpn_groups_task",
+    "created_at": "2026-05-28T13:43:43.939Z"
+  },
+  {
+    "id": 1779976157079,
+    "requester_id": "pvillegas",
+    "employee_code": null,
+    "subject": "[VPN_GROUPS] jcmoralesc",
+    "description": "vpngroups:jcmoralesc",
+    "external_case_id": "157693629",
+    "status": "vpn_groups_task",
+    "created_at": "2026-05-28T13:49:17.079Z"
+  },
+  {
+    "id": 1779976842662,
+    "requester_id": "pvillegas",
+    "employee_code": null,
+    "subject": "[VPN_GROUPS] pvillegas",
+    "description": "vpngroups:pvillegas",
+    "external_case_id": "157694655",
+    "status": "vpn_groups_task",
+    "created_at": "2026-05-28T14:00:42.662Z"
+  },
+  {
+    "id": 1779981758214,
+    "requester_id": "mlomas",
+    "employee_code": null,
+    "subject": "[VPN_GROUPS] imolina",
+    "description": "vpngroups:imolina",
+    "external_case_id": "157703575",
+    "status": "vpn_groups_task",
+    "created_at": "2026-05-28T15:22:38.214Z"
+  },
+  {
+    "id": 1779983458625,
+    "requester_id": "pvillegas",
+    "employee_code": null,
+    "subject": "[VPN_GROUPS] adandrade",
+    "description": "vpngroups:adandrade",
+    "external_case_id": "157707226",
+    "status": "vpn_groups_task",
+    "created_at": "2026-05-28T15:50:58.625Z"
+  },
+  {
+    "id": 1779984357615,
+    "requester_id": "pvillegas",
+    "employee_code": null,
+    "subject": "[UNLOCK_USER] mescobar",
+    "description": "unlockuser:mescobar",
+    "external_case_id": "157709255",
+    "status": "unlock_user_task",
+    "created_at": "2026-05-28T16:05:57.615Z"
+  },
+  {
+    "id": 1779990101495,
+    "requester_id": "jcmoralesc",
+    "employee_code": null,
+    "subject": "[VPN_GROUPS] jcedeno",
+    "description": "vpngroups:jcedeno",
+    "external_case_id": "157720887",
+    "status": "vpn_groups_task",
+    "created_at": "2026-05-28T17:41:41.495Z"
+  },
+  {
+    "id": 1779996280601,
+    "requester_id": "erayo",
+    "employee_code": null,
+    "subject": "[VPN_GROUPS] jcedeno",
+    "description": "vpngroups:jcedeno",
+    "external_case_id": "157732618",
+    "status": "vpn_groups_task",
+    "created_at": "2026-05-28T19:24:40.601Z"
+  },
+  {
+    "id": 1779998041141,
+    "requester_id": "jcmoralesc",
+    "employee_code": null,
+    "subject": "[RESET_TOKEN] dacarrion",
+    "description": "resettoken:dacarrion",
+    "external_case_id": "157736214",
+    "status": "reset_token_task",
+    "created_at": "2026-05-28T19:54:01.141Z"
+  },
+  {
+    "id": 1780056027921,
+    "requester_id": "jcedeno",
+    "employee_code": null,
+    "subject": "[VPN_GROUPS] jcedeno",
+    "description": "vpngroups:jcedeno",
+    "external_case_id": "157770692",
+    "status": "vpn_groups_task",
+    "created_at": "2026-05-29T12:00:27.921Z"
+  },
+  {
+    "id": 1780059222212,
+    "requester_id": "jcedeno",
+    "employee_code": null,
+    "subject": "[ASSIGN_VPN_PROFILE] fibra / VPN_TN_FIBRA / avichicela",
+    "description": "addtovpn:avichicela:VPN_TN_FIBRA",
+    "external_case_id": "157772011",
+    "status": "assign_vpn_profile_task",
+    "created_at": "2026-05-29T12:53:42.212Z"
+  },
+  {
+    "id": 1780059263333,
+    "requester_id": "jcedeno",
+    "employee_code": null,
+    "subject": "[ASSIGN_VPN_PROFILE] fibra / VPN_TN_FIBRA / avichisela",
+    "description": "addtovpn:avichisela:VPN_TN_FIBRA",
+    "external_case_id": "157772023",
+    "status": "assign_vpn_profile_task",
+    "created_at": "2026-05-29T12:54:23.333Z"
+  },
+  {
+    "id": 1780062446037,
+    "requester_id": "erayo",
+    "employee_code": null,
+    "subject": "[UNLOCK_USER] jcedeno",
+    "description": "unlockuser:jcedeno",
+    "external_case_id": "157774987",
+    "status": "unlock_user_task",
+    "created_at": "2026-05-29T13:47:26.037Z"
+  },
+  {
+    "id": 1780062504954,
+    "requester_id": "erayo",
+    "employee_code": null,
+    "subject": "[ENABLE_USER] jcedeno",
+    "description": "enableuser:jcedeno",
+    "external_case_id": "157775050",
+    "status": "enable_user_task",
+    "created_at": "2026-05-29T13:48:24.954Z"
+  },
+  {
+    "id": 1780063379363,
+    "requester_id": "jcedeno",
+    "employee_code": null,
+    "subject": "[ENABLE_USER] jcedeno",
+    "description": "enableuser:jcedeno",
+    "external_case_id": "157776337",
+    "status": "enable_user_task",
+    "created_at": "2026-05-29T14:02:59.363Z"
+  },
+  {
+    "id": 1780067376455,
+    "requester_id": "jcedeno",
+    "employee_code": null,
+    "subject": "[VPN_GROUPS] jcedeno",
+    "description": "vpngroups:jcedeno",
+    "external_case_id": "157784023",
+    "status": "vpn_groups_task",
+    "created_at": "2026-05-29T15:09:36.455Z"
+  },
+  {
+    "id": 1780067897119,
+    "requester_id": "jcedeno",
+    "employee_code": null,
+    "subject": "[VPN_GROUPS] jcedeno",
+    "description": "vpngroups:jcedeno",
+    "external_case_id": "157785112",
+    "status": "vpn_groups_task",
+    "created_at": "2026-05-29T15:18:17.119Z"
+  },
+  {
+    "id": 1780069218213,
+    "requester_id": "jurgiles",
+    "employee_code": null,
+    "subject": "[VPN_GROUPS] jcedeno",
+    "description": "vpngroups:jcedeno",
+    "external_case_id": "157787968",
+    "status": "vpn_groups_task",
+    "created_at": "2026-05-29T15:40:18.213Z"
+  },
+  {
+    "id": 1780069327446,
+    "requester_id": "jurgiles",
+    "employee_code": null,
+    "subject": "[VPN_GROUPS] jurgiles",
+    "description": "vpngroups:jurgiles",
+    "external_case_id": "157788165",
+    "status": "vpn_groups_task",
+    "created_at": "2026-05-29T15:42:07.446Z"
+  },
+  {
+    "id": 1780315587327,
+    "requester_id": "jcedeno",
+    "employee_code": null,
+    "subject": "[UNLOCK_USER] dsuqui",
+    "description": "unlockuser:dsuqui",
+    "external_case_id": "157931865",
+    "status": "unlock_user_task",
+    "created_at": "2026-06-01T12:06:27.327Z"
+  },
+  {
+    "id": 1780318365893,
+    "requester_id": "jcedeno",
+    "employee_code": null,
+    "subject": "[UNLOCK_USER] seortega",
+    "description": "unlockuser:seortega",
+    "external_case_id": "157932874",
+    "status": "unlock_user_task",
+    "created_at": "2026-06-01T12:52:45.893Z"
+  },
+  {
+    "id": 1780320255637,
+    "requester_id": "jcedeno",
+    "employee_code": null,
+    "subject": "[ENABLE_USER] cchinacalle",
+    "description": "enableuser:cchinacalle",
+    "external_case_id": "157934087",
+    "status": "enable_user_task",
+    "created_at": "2026-06-01T13:24:15.637Z"
+  },
+  {
+    "id": 1780402186303,
+    "requester_id": "jcedeno",
+    "employee_code": null,
+    "subject": "[ENABLE_USER] dsuqui",
+    "description": "enableuser:dsuqui",
+    "external_case_id": "158014596",
+    "status": "enable_user_task",
+    "created_at": "2026-06-02T12:09:46.302Z"
+  },
+  {
+    "id": 1780402227868,
+    "requester_id": "jcedeno",
+    "employee_code": null,
+    "subject": "[UNLOCK_USER] dsuqui",
+    "description": "unlockuser:dsuqui",
+    "external_case_id": "158014582",
+    "status": "unlock_user_task",
+    "created_at": "2026-06-02T12:10:27.868Z"
+  },
+  {
+    "id": 1780413396035,
+    "requester_id": "jcmoralesc",
+    "employee_code": null,
+    "subject": "[RESET_TOKEN] esangoquiza",
+    "description": "resettoken:esangoquiza",
+    "external_case_id": "158027832",
+    "status": "reset_token_task",
+    "created_at": "2026-06-02T15:16:36.035Z"
+  },
+  {
+    "id": 1780419223022,
+    "requester_id": "jurgiles",
+    "employee_code": null,
+    "subject": "[ASSIGN_VPN_PROFILE] tym / VPN_TN_TALLERYMOVILIZACION / javalverde",
+    "description": "addtovpn:javalverde:VPN_TN_TALLERYMOVILIZACION",
+    "external_case_id": "158040384",
+    "status": "assign_vpn_profile_task",
+    "created_at": "2026-06-02T16:53:43.022Z"
+  },
+  {
+    "id": 1780419266789,
+    "requester_id": "jurgiles",
+    "employee_code": null,
+    "subject": "[ASSIGN_VPN_PROFILE] tym / VPN_TN_TALLERYMOVILIZACION / jvalverde",
+    "description": "addtovpn:jvalverde:VPN_TN_TALLERYMOVILIZACION",
+    "external_case_id": "158040473",
+    "status": "assign_vpn_profile_task",
+    "created_at": "2026-06-02T16:54:26.789Z"
+  },
+  {
+    "id": 1780419368635,
+    "requester_id": "erayo",
+    "employee_code": null,
+    "subject": "[VPN_GROUPS] jcedeno",
+    "description": "vpngroups:jcedeno",
+    "external_case_id": "158040706",
+    "status": "vpn_groups_task",
+    "created_at": "2026-06-02T16:56:08.635Z"
+  },
+  {
+    "id": 1780419460639,
+    "requester_id": "jurgiles",
+    "employee_code": null,
+    "subject": "[ASSIGN_TOKEN] jvalverde",
+    "description": "addtoken:jvalverde",
+    "external_case_id": "158040863",
+    "status": "assign_token_task",
+    "created_at": "2026-06-02T16:57:40.639Z"
+  },
+  {
+    "id": 1780578496865,
+    "requester_id": "jcedeno",
+    "employee_code": null,
+    "subject": "[VPN_GROUPS] jcedeno",
+    "description": "vpngroups:jcedeno",
+    "external_case_id": "158181277",
+    "status": "vpn_groups_task",
+    "created_at": "2026-06-04T13:08:16.865Z"
+  },
+  {
+    "id": 1780578556345,
+    "requester_id": "jcedeno",
+    "employee_code": null,
+    "subject": "[REMOVE_VPN_PROFILE] VPN_TN_GIS_1 / jcedeno",
+    "description": "removefromvpn:jcedeno:VPN_TN_GIS_1",
+    "external_case_id": "158181333",
+    "status": "remove_vpn_profile_task",
+    "created_at": "2026-06-04T13:09:16.345Z"
+  },
+  {
+    "id": 1780578591817,
+    "requester_id": "jcedeno",
+    "employee_code": null,
+    "subject": "[REMOVE_LAN_PROFILE] LAN_AUTH_FILIALMANTA / jcedeno",
+    "description": "removefromvpn:jcedeno:LAN_AUTH_FILIALMANTA",
+    "external_case_id": "158181344",
+    "status": "remove_lan_profile_task",
+    "created_at": "2026-06-04T13:09:51.817Z"
+  },
+  {
+    "id": 1780578617349,
+    "requester_id": "jcedeno",
+    "employee_code": null,
+    "subject": "[VPN_GROUPS] jcedeno",
+    "description": "vpngroups:jcedeno",
+    "external_case_id": "158181359",
+    "status": "vpn_groups_task",
+    "created_at": "2026-06-04T13:10:17.349Z"
+  }
+]

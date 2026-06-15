@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consulta de Puertos | SKYNET 2.5</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top-shell">
+<a class="brand-mini" href="index.html#inicio" aria-label="Inicio SKYNET">
+<img src="assets/telconet-skynet-logo.png" alt="Telconet Latam">
+<span>SKYNET 2.5</span>
+</a>
+<nav class="main-nav" aria-label="Navegacion principal">
+<a href="index.html#inicio">Inicio</a>
+<a href="manuales/">Manuales</a>
+<a href="index.html#tareas-telcos">Tareas Telco</a>
+<a href="puertos.html">Consulta Puertos</a>
+<a href="index.html#consultas-cert">Tareas Automaticas CERT</a>
+<a href="mantenimientos.html">Mantenimientos</a>
+<a href="links-interes.html">Links de interes</a>
+<a href="red_interna.html">Red Interna</a>
+</nav>
+<div class="session-pill" aria-label="Sesion activa">
+<span id="sessionUserLabel"></span>
+<button id="btnLogout" type="button">Salir</button>
+</div>
+</header>
+
+<main class="layout ports-page-layout">
+<div id="passwordWarningBanner" class="password-warning" hidden>
+<span id="passwordWarningText"></span>
+<a id="passwordWarningLink" href="change-password.html">Cambiar clave</a>
+</div>
+
+<section id="consulta-puertos" class="section-block ports-page-panel">
+<div class="section-head ports-hero">
+<div>
+<span class="eyebrow">Red Interna</span>
+<h1>Consulta de puertos</h1>
+</div>
+<span id="portsHealth" class="status-chip muted">Listo para cargar switches.</span>
+</div>
+
+<div class="ports-panel">
+<div class="ports-head">
+<div>
+<span class="eyebrow">Switches</span>
+<h3>Estado y respaldo</h3>
+</div>
+<span class="ports-mode-chip">SSH</span>
+</div>
+
+<div class="ports-form">
+<div class="ports-field">
+<label for="puertosUsuarioServidor">Usuario servidor</label>
+<input id="puertosUsuarioServidor" type="text" autocomplete="username" spellcheck="false" placeholder="Usuario dashboard">
+</div>
+
+<div class="ports-field">
+<label for="puertosPasswordServidor">Clave servidor</label>
+<input id="puertosPasswordServidor" type="password" autocomplete="current-password" placeholder="Clave temporal">
+</div>
+
+<div class="ports-field">
+<label for="puertosUbicacion">Ubicacion</label>
+<select id="puertosUbicacion">
+<option value="">Cargando...</option>
+</select>
+</div>
+
+<div class="ports-field">
+<label for="puertosSwitch">Switch</label>
+<select id="puertosSwitch">
+<option value="">Seleccione ubicacion</option>
+</select>
+</div>
+
+<div class="ports-field">
+<label for="puertosAccion">Accion</label>
+<select id="puertosAccion">
+<option value="estado" selected>Estado puertos</option>
+<option value="backup">Back up</option>
+</select>
+</div>
+</div>
+
+<div class="ports-actions">
+<button class="action-inline ports-primary-button" id="btnEstadoPuertos" type="button">Ejecutar accion</button>
+<button class="secondary-inline ports-secondary-button" id="btnBackupSwitch" type="button">Backup rapido</button>
+</div>
+
+<div id="puertosResult" class="ports-result" hidden></div>
+</div>
+
+<section class="ports-mac-panel" aria-label="Busqueda de MAC">
+<div class="ports-head compact">
+<div>
+<span class="eyebrow">Buscar MAC</span>
+<h3>Ubicacion en switches</h3>
+</div>
+</div>
+<div class="ports-mac-row">
+<div class="ports-field">
+<label for="puertosMac">MAC</label>
+<input id="puertosMac" type="text" autocomplete="off" spellcheck="false" placeholder="AA:BB:CC:DD:EE:FF" disabled>
+</div>
+<button class="secondary-inline ports-secondary-button" type="button" disabled>Buscar MAC</button>
+<div class="ports-mac-output">
+<span>Resultado</span>
+<strong>Sin consulta</strong>
+</div>
+</div>
+</section>
+</section>
+</main>
+
+<script src="js/app.js"></script>
+<script src="js/components/consultaPuertos.js"></script>
+</body>
+</html>

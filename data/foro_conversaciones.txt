@@ -1,0 +1,7 @@
+# Foro operativo.
+# El sistema guarda cada mensaje como una linea JSON para conservar fecha, usuario, titulo y texto.
+{"id":"mppkbdhk-mnfbyn","usuario":"pvillegas","titulo":"Daño fusionadora","mensaje":"No enciende, alguien ha tenido ese problema?","fecha":"2026-05-28T14:02:25.928Z"}
+{"id":"mppkn4l6-a33hmf","usuario":"jcedeno","titulo":"Daño fusionadora","mensaje":"haz probado cargarla en luna llena","fecha":"2026-05-28T14:11:34.266Z"}
+{"id":"mppvx4gk-q4cbae","usuario":"jcedeno","titulo":"Re: Daño fusionadora","mensaje":"prueba cargandola","parentId":"mppkn4l6-a33hmf","fecha":"2026-05-28T19:27:16.436Z"}
+{"id":"mppvxe54-7yqadx","usuario":"jcedeno","titulo":"Re: Daño fusionadora","mensaje":"que sos pa el burro","parentId":"mppkn4l6-a33hmf","fecha":"2026-05-28T19:27:28.984Z"}
+{"id":"mppvyhh2-p48h6q","usuario":"erayo","titulo":"Re: Daño fusionadora","mensaje":"hola","parentId":"mppkn4l6-a33hmf","fecha":"2026-05-28T19:28:19.958Z"}

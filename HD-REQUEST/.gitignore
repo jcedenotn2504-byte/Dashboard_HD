@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+backend/.venv/
+backend/.pytest_cache/
+backend/htmlcov/
+frontend/node_modules/
+frontend/dist/
+agent/.venv/
+agent/agent_state.json
+agent/agent_config.json

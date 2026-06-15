@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SKYNET 2.5 | Login</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-page">
+<main class="login-shell">
+<section class="login-panel" aria-labelledby="loginTitle">
+<img src="assets/telconet-skynet-logo.png" alt="Telconet Latam">
+<div>
+<span class="eyebrow">SKYNET 2.5</span>
+<h1 id="loginTitle">Inicio de sesion</h1>
+</div>
+<form id="loginForm" class="login-form">
+<label for="loginUser">Usuario</label>
+<input id="loginUser" name="usuario" type="text" placeholder="jcedeno" autocomplete="username" spellcheck="false" required autofocus>
+<label for="loginPassword">Clave</label>
+<input id="loginPassword" name="password" type="password" placeholder="Clave de sesion" autocomplete="current-password" required>
+<button class="action-inline" type="submit">Ingresar</button>
+</form>
+<p id="loginStatus" class="status-chip muted">Ingresa tu usuario Telcos.</p>
+</section>
+</main>
+<script src="js/login.js"></script>
+</body>
+</html>
